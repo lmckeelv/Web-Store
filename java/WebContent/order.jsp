@@ -8,7 +8,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Nathan Worth Grocery Order Processing</title>
+<title>Nathan and Laura's Grocery Order Processing</title>
 </head>
 <body>
 

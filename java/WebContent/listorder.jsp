@@ -4,7 +4,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>YOUR NAME Grocery Order List</title>
+<title>Nathan and Laura's Grocery Order List</title>
 </head>
 <body>
 
