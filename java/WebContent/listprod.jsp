@@ -33,15 +33,65 @@ catch (java.lang.ClassNotFoundException e)
 
 // Make the connection
 
-// Print out the ResultSet
-
-// For each product create a link of the form
-// addcart.jsp?id=productId&name=productName&price=productPrice
-// Close connection
+String url = "jdbc:sqlserver://cosc304_sqlserver:1433;DatabaseName=orders;TrustServerCertificate=True";
+String uid = "sa";
+String pw  = "304#sa#pw";
 
 // Useful code for formatting currency values:
 // NumberFormat currFormat = NumberFormat.getCurrencyInstance();
-// out.println(currFormat.format(5.0);	// Prints $5.00
+
+NumberFormat currFormat = NumberFormat.getCurrencyInstance();
+
+try {
+    Connection con = DriverManager.getConnection(url, uid, pw);
+
+	String sql = "SELECT productId, productName, productPrice " +
+	"FROM product WHERE productName LIKE ? ORDER BY productId";
+    
+	PreparedStatement pstmt = con.prepareStatement(sql);
+	
+	name = (name == null) ? "" : name.trim();
+	pstmt.setString(1, "%" + name + "%");
+
+    ResultSet rst = pstmt.executeQuery();
+
+	if (!name.isEmpty())
+        out.println("<h2>Products containing '" + name + "'</h2>");
+    else
+        out.println("<h2>All Products</h2>");
+
+    out.println("<table border='0'>");
+    out.println("<tr><th>Product Name</th><th>Price</th></tr>");
+
+	// Print out the ResultSet
+    while (rst.next()) {
+        int id = rst.getInt("productId");
+        String prodName = rst.getString("productName");
+        double price = rst.getDouble("productPrice");
+
+        String link = "addcart.jsp?id=" + id + "&name=" + URLEncoder.encode(prodName, "UTF-8") + "&price=" + price;
+					  
+		// For each product create a link of the form
+		// addcart.jsp?id=productId&name=productName&price=productPrice
+
+        out.println("<tr>");
+        out.println("<td><a href='" + link + "'>Add to Cart</a> " + prodName + "</td>");
+        out.println("<td>" + currFormat.format(price) + "</td>"); 
+		// out.println(currFormat.format(5.0);	
+		// Prints $5.00
+
+        out.println("</tr>");
+    }
+    out.println("</table>");
+
+	// Close connection
+    rst.close();
+    pstmt.close();
+    con.close();
+}
+catch (SQLException ex) {
+    System.out.println(ex);
+}
 %>
 
 </body>
