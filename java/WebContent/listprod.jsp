@@ -70,12 +70,13 @@ try {
         double price = rst.getDouble("productPrice");
 
         String link = "addcart.jsp?id=" + id + "&name=" + URLEncoder.encode(prodName, "UTF-8") + "&price=" + price;
+        String prodLink = "product.jsp?id=" + id;
 					  
 		// For each product create a link of the form
 		// addcart.jsp?id=productId&name=productName&price=productPrice
 
         out.println("<tr>");
-        out.println("<td><a href='" + link + "'>Add to Cart</a> " + prodName + "</td>");
+        out.println("<td><a href='" + link + "'>Add to Cart</a> " + "<a href='" + prodLink + "'>"+ prodName +"</a>" + "</td>");
         out.println("<td>" + currFormat.format(price) + "</td>"); 
 		// out.println(currFormat.format(5.0);	
 		// Prints $5.00
