@@ -68,7 +68,7 @@ String continueLink = "listprod.jsp";
     out.println("<h2>"+ productName + "</h2>");
 
     // Print image from URL
-    if(imgUrl != null) { 
+    if(imgUrl != null && !imgUrl.equals("")) { 
         out.println("<img src='"+ imgUrl +"' style='max-width:300px;'>");
     }
 

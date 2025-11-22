@@ -30,20 +30,47 @@
 		if((username.length() == 0) || (password.length() == 0))
 				return null;
 
-		try 
-		{
-			getConnection();
+		// I felt it would be easier to just do the same as the other files instead of making this pre-existing code work.
+		// try 
+		// {
+		// 	getConnection();
 			
-			// TODO: Check if userId and password match some customer account. If so, set retStr to be the username.
-			retStr = "";			
-		} 
-		catch (SQLException ex) {
-			out.println(ex);
-		}
-		finally
-		{
-			closeConnection();
-		}	
+		// 	// TODO: Check if userId and password match some customer account. If so, set retStr to be the username.
+		// 	retStr = "";			
+		// } 
+		// catch (SQLException ex) {
+		// 	out.println(ex);
+		// }
+		// finally
+		// {
+		// 	closeConnection();
+		// }	
+
+		try {
+        Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
+        String url = "jdbc:sqlserver://cosc304_sqlserver:1433;DatabaseName=orders;TrustServerCertificate=True";
+        String uid = "sa";
+        String pw  = "304#sa#pw";
+
+        try (Connection con = DriverManager.getConnection(url, uid, pw)) {
+
+            String sql = "SELECT userid, password FROM customer WHERE userid = ? AND password = ?";
+            
+            PreparedStatement pstmt = con.prepareStatement(sql);
+            pstmt.setString(1, username);
+			pstmt.setString(2, password);
+
+
+            ResultSet rst = pstmt.executeQuery();
+            if (rst.next()) {
+                retStr = rst.getString("userid");
+            }
+        }
+
+    } catch (Exception ex) {
+            out.println("<h3 style='color:red;'>Error: " + ex.getMessage() + "</h3>");
+            ex.printStackTrace();
+    }
 		
 		if(retStr != null)
 		{	session.removeAttribute("loginMessage");
