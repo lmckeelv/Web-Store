@@ -1,0 +1,232 @@
+/* ============================================
+   COLOR PALETTE
+   ============================================ */
+:root {
+    --deep-blue: #023147;
+    --amber: #ffb803;
+    --princeton: #fa8400;
+    --light-text: #f8f9fa;
+}
+
+/* ============================================
+   GENERAL PAGE STYLING
+   ============================================ */
+
+body.home-body {
+    background-color: var(--deep-blue);
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--light-text);
+}
+
+/* Fallback for other pages */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Links */
+a {
+    color: var(--amber);
+    font-weight: 600;
+    text-decoration: none;
+}
+a:hover {
+    color: var(--princeton);
+    text-decoration: underline;
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+
+.navbar-custom {
+    background-color: var(--deep-blue) !important;
+    border-color: #011620 !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+}
+
+/* Container for the right-side links */
+.navbar-custom .navbar-links {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-left: auto; /* pushes links to the right */
+}
+
+/* Make the nav links look like tabs/pills */
+.navbar-custom .navbar-links a {
+    color: var(--light-text);
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 4px;
+    background-color: transparent;
+    border: 1px solid transparent;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.navbar-custom .navbar-links a:hover,
+.navbar-custom .navbar-links a:focus {
+    background-color: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.15);
+    color: var(--amber);
+    text-decoration: none;
+}
+
+/* Brand text */
+.navbar-custom .navbar-brand {
+    color: var(--light-text) !important;
+    font-weight: 700;
+}
+
+/* ============================================
+   HERO CARD
+   ============================================ */
+
+.hero-container {
+    margin-top: 120px;             /* clears fixed navbar */
+    max-width: 800px;
+}
+
+.hero-card {
+    background: #022433;
+    padding: 40px 35px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    margin: 0 auto 40px auto;
+    text-align: left;
+}
+
+/* Headings inside hero */
+.hero-card h1 {
+    font-size: 2.4em;
+    margin-bottom: 15px;
+}
+
+.hero-card .lead {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+/* Buttons row */
+.hero-buttons {
+    margin-bottom: 25px;
+}
+
+/* Custom buttons */
+.btn-main {
+    background-color: var(--amber);
+    border-color: var(--amber);
+    color: #111;
+    font-weight: 700;
+    padding: 10px 28px;
+    margin-right: 10px;
+}
+
+.btn-main:hover,
+.btn-main:focus {
+    background-color: var(--princeton);
+    border-color: var(--princeton);
+    color: #111;
+}
+
+.btn-outline-main {
+    background-color: transparent;
+    border: 2px solid var(--amber);
+    color: var(--amber);
+    font-weight: 700;
+    padding: 8px 26px;
+}
+
+.btn-outline-main:hover,
+.btn-outline-main:focus {
+    background-color: rgba(0,0,0,0.1);
+    color: var(--amber);
+}
+
+/* Secondary links row */
+.hero-links {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+}
+
+.hero-links span {
+    color: #8899aa;
+    margin: 0 6px;
+}
+
+/* Debug links */
+.debug-title {
+    font-size: 0.9em;
+    color: #cfd8e3;
+    margin-bottom: 5px;
+}
+
+.debug-links a {
+    font-size: 0.9em;
+    display: inline-block;
+}
+
+/* Signed-in text */
+.signed-in-text {
+    margin-left: 15px;
+    font-size: 0.95em;
+    color: #dfe7f2;
+}
+
+/* Reusable scrollable table box for other pages */
+.scroll-box {
+    max-height: 400px;
+    overflow-y: auto;
+    border-radius: 8px;
+}
+
+table.table-hover > tbody > tr:hover {
+    background-color: #f1f5ff;
+}
+
+/* ============================================
+   SEARCH FORM (listprod.jsp)
+   ============================================ */
+
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;   /* changed from stretch */
+    margin-bottom: 25px;
+    max-width: 520px;
+}
+
+/* Input */
+.search-form .search-input {
+    flex: 1;
+    min-width: 220px;
+    height: 30px;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+/* Buttons in search row – a bit shorter than hero buttons */
+.search-form .search-btn {
+    height: 40px;
+    padding: 6px 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================================
+   TABLE HOVER FIX — dark theme
+   ============================================ */
+
+.table-hover tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important; /* light transparent highlight */
+    color: var(--light-text) !important;                      /* text stays readable */
+}
+
+.table-hover tbody tr:hover a {
+    color: var(--amber) !important; /* keep Add to Cart visible */
+}
