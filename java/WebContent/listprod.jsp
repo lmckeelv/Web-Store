@@ -13,7 +13,7 @@
     <title>Nathan & Laura's Grocery</title>
 
     <link rel="stylesheet" href="bootstrap.min.css">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles2.css">
 </head>
 
 <body class="home-body">

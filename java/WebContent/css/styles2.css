@@ -46,15 +46,14 @@ a:hover {
     box-shadow: 0 2px 5px rgba(0,0,0,0.4);
 }
 
-/* Container for the right-side links */
 .navbar-custom .navbar-links {
     display: flex;
     gap: 10px;
     align-items: center;
-    margin-left: auto; /* pushes links to the right */
+    margin-left: auto;
 }
 
-/* Make the nav links look like tabs/pills */
+/* Navbar links */
 .navbar-custom .navbar-links a {
     color: var(--light-text);
     font-weight: 600;
@@ -62,7 +61,6 @@ a:hover {
     border-radius: 4px;
     background-color: transparent;
     border: 1px solid transparent;
-    text-decoration: none;
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -71,10 +69,8 @@ a:hover {
     background-color: rgba(255,255,255,0.08);
     border-color: rgba(255,255,255,0.15);
     color: var(--amber);
-    text-decoration: none;
 }
 
-/* Brand text */
 .navbar-custom .navbar-brand {
     color: var(--light-text) !important;
     font-weight: 700;
@@ -84,9 +80,13 @@ a:hover {
    HERO CARD
    ============================================ */
 
+/* Center main content (index, products, login, etc.) */
 .hero-container {
-    margin-top: 120px;             /* clears fixed navbar */
-    max-width: 800px;
+    margin-top: 5%;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;   /* centers the card horizontally */
+    padding: 0 20px;           /* small side padding on small screens */
 }
 
 .hero-card {
@@ -94,11 +94,12 @@ a:hover {
     padding: 40px 35px;
     border-radius: 10px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.45);
-    margin: 0 auto 40px auto;
+    width: 100%;
+    max-width: 800px;          /* actual card width */
     text-align: left;
 }
 
-/* Headings inside hero */
+/* Headings */
 .hero-card h1 {
     font-size: 2.4em;
     margin-bottom: 15px;
@@ -114,7 +115,7 @@ a:hover {
     margin-bottom: 25px;
 }
 
-/* Custom buttons */
+/* Button styles */
 .btn-main {
     background-color: var(--amber);
     border-color: var(--amber);
@@ -157,7 +158,7 @@ a:hover {
     margin: 0 6px;
 }
 
-/* Debug links */
+/* Debug text */
 .debug-title {
     font-size: 0.9em;
     color: #cfd8e3;
@@ -176,15 +177,24 @@ a:hover {
     color: #dfe7f2;
 }
 
-/* Reusable scrollable table box for other pages */
+/* Scrollable boxes for tables */
 .scroll-box {
     max-height: 400px;
     overflow-y: auto;
     border-radius: 8px;
 }
 
-table.table-hover > tbody > tr:hover {
-    background-color: #f1f5ff;
+/* ============================================
+   LOGIN PAGE INPUT FIX
+   ============================================ */
+
+/* Ensure login form inputs match width cleanly */
+.hero-card form .form-control {
+    width: 100%;
+    min-height: 30px;
+    margin-top: 10px;
+    max-width: 100%;
+    border-radius: 4px;
 }
 
 /* ============================================
@@ -195,22 +205,21 @@ table.table-hover > tbody > tr:hover {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    align-items: center;   /* changed from stretch */
+    align-items: center;
     margin-bottom: 25px;
     max-width: 520px;
 }
 
-/* Input */
 .search-form .search-input {
     flex: 1;
     min-width: 220px;
-    height: 30px;
+    height: 30px; 
     padding: 6px 10px;
     border-radius: 4px;
 }
 
-/* Buttons in search row – a bit shorter than hero buttons */
 .search-form .search-btn {
+    margin-top: 10px;
     height: 40px;
     padding: 6px 22px;
     display: inline-flex;
@@ -222,11 +231,15 @@ table.table-hover > tbody > tr:hover {
    TABLE HOVER FIX — dark theme
    ============================================ */
 
+.table-hover tbody tr {
+    transition: background-color 0.15s ease;
+}
+
 .table-hover tbody tr:hover {
-    background-color: rgba(255, 255, 255, 0.08) !important; /* light transparent highlight */
-    color: var(--light-text) !important;                      /* text stays readable */
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: var(--light-text) !important;
 }
 
 .table-hover tbody tr:hover a {
-    color: var(--amber) !important; /* keep Add to Cart visible */
+    color: var(--amber) !important;
 }
