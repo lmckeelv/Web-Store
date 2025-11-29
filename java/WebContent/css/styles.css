@@ -1,0 +1,391 @@
+/* ============================================
+   COLOR PALETTE
+   ============================================ */
+:root {
+    --deep-blue: #023147;
+    --amber: #ffb803;
+    --princeton: #fa8400;
+    --light-text: #f8f9fa;
+
+    --white: #ffffff;
+    --light-gray: #f7f7f7;
+    --table-hover: rgba(255, 255, 255, 0.08);
+}
+
+/* ============================================
+   GLOBAL BASE STYLING
+   ============================================ */
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--light-text);
+    background-color: var(--deep-blue);
+}
+
+/* Home page variant */
+body.home-body {
+    background-color: var(--deep-blue);
+}
+
+/* Links */
+a {
+    color: var(--amber);
+    font-weight: 600;
+    text-decoration: none;
+}
+a:hover {
+    color: var(--princeton);
+    text-decoration: underline;
+}
+
+.mt-20 { 
+    margin-top: 20px;
+}
+
+/* Buttons (shared across site) */
+.btn-main,
+.btn-primary,
+.btn-orange {
+    background-color: var(--amber);
+    border: 2px solid var(--amber);
+    color: #111;
+    font-weight: 700;
+    padding: 10px 26px;
+    border-radius: 8px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn-main:hover,
+.btn-primary:hover,
+.btn-orange:hover {
+    background-color: var(--princeton);
+    border-color: var(--princeton);
+    color: #111;
+}
+
+.btn-outline-main,
+.btn-blue,
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid var(--amber);
+    color: var(--amber);
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn-outline-main:hover,
+.btn-blue:hover,
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--amber);
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+
+.navbar-custom {
+    background-color: var(--deep-blue) !important;
+    border-color: #011620 !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+}
+
+/* Right-aligned navigation links */
+.navbar-custom .navbar-links {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-left: auto;
+}
+
+/* Navbar link pill buttons */
+.navbar-custom .navbar-links a {
+    color: var(--light-text);
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 4px;
+    background-color: transparent;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.navbar-custom .navbar-links a:hover {
+    background-color: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.15);
+    color: var(--amber);
+    text-decoration: none;
+}
+
+/* Brand text */
+.navbar-custom .navbar-brand {
+    color: var(--light-text) !important;
+    font-weight: 700;
+}
+
+/* Signed-in text */
+.signed-in-text {
+    margin-left: 15px;
+    font-size: 0.95em;
+    color: #dfe7f2;
+}
+
+/* ============================================
+   HERO CARD
+   ============================================ */
+
+.hero-container {
+    margin-top: 120px;
+    max-width: 800px;
+}
+
+.hero-card {
+    background: #022433;
+    padding: 40px 35px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    margin: 0 auto 40px auto;
+    text-align: left;
+}
+
+.hero-card h1 {
+    font-size: 2.4em;
+    margin-bottom: 15px;
+}
+
+.hero-card .lead {
+    font-size: 1.15em;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    margin-bottom: 25px;
+}
+
+.hero-links {
+    margin-top: 10px;
+    font-size: 0.95em;
+}
+
+.hero-links span {
+    color: #8899aa;
+    margin: 0 6px;
+}
+
+/* ============================================
+   SEARCH FORM (listprod.jsp)
+   ============================================ */
+
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 25px;
+    max-width: 520px;
+}
+
+.search-form .search-input {
+    flex: 1;
+    min-width: 220px;
+    height: 34px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.search-form .search-btn {
+    height: 40px;
+    padding: 6px 22px;
+    border-radius: 6px;
+}
+
+/* ============================================
+   TABLES (used across cart, order confirmation, admin pages)
+   ============================================ */
+
+.scroll-box {
+    max-height: 400px;
+    overflow-y: auto;
+    border-radius: 8px;
+}
+
+/* General hover fix for dark theme */
+.table-hover tbody tr:hover {
+    background-color: var(--table-hover) !important;
+    color: var(--light-text) !important;
+}
+.table-hover tbody tr:hover a {
+    color: var(--amber) !important;
+}
+
+/* Branded table style (used in Shopping Cart, Order Confirmation) */
+.table-branded {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.table-branded th {
+    background: var(--amber);
+    color: var(--deep-blue);
+    padding: 12px;
+    border-bottom: 3px solid var(--princeton);
+    font-size: 16px;
+    text-align: left;
+}
+
+.table-branded td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    font-size: 15px;
+}
+
+.table-branded tr:hover {
+    background: #fff7d8;
+}
+
+/* Total row */
+.table-total-row {
+    background: #f3f3f3;
+    font-weight: bold;
+}
+
+
+/* ============================================
+   PRODUCT PAGE + ORDER CONFIRMATION + CART SHARED
+   ============================================ */
+
+.page-wrap {
+    max-width: 1100px;
+    background: var(--white);
+    color: black;
+    margin: 40px auto;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+}
+
+/* Product container split layout */
+.product-container {
+    display: flex;
+    gap: 40px;
+    background: var(--white);
+    color: black;
+}
+
+.image-panel {
+    flex: 1;
+    text-align: center;
+}
+
+/* PRODUCT IMAGE ROW (side-by-side images) */
+.image-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.image-row .product-img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+
+.product-img {
+    width: 100%;
+    max-width: 360px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+.details-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-title {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--deep-blue);
+}
+
+.price-tag {
+    font-size: 38px;
+    font-weight: bold;
+    color: var(--amber);
+    margin-top: 12px;
+}
+
+/* Customer shipping info box */
+.customer-box {
+    background: var(--light-gray);
+    border-left: 6px solid var(--princeton);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    line-height: 1.6;
+}
+
+/* Order reference badge */
+.reference-box {
+    background: var(--amber);
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 22px;
+    color: var(--deep-blue);
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* CHECKOUT FORM */
+.checkout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.checkout-input {
+    padding: 10px 14px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    max-width: 100%;
+}
+
+.checkout-input:focus {
+    border-color: var(--amber);
+    outline: none;
+    box-shadow: 0 0 4px rgba(255, 184, 3, 0.6);
+}
+
+.button-row {
+    display: flex;
+    gap: 15px;
+}
+
+
+/* Responsive */
+@media (max-width: 900px) {
+    .product-container {
+        flex-direction: column;
+    }
+    .product-title {
+        text-align: center;
+    }
+}
