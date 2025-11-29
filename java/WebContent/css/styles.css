@@ -24,7 +24,7 @@ body {
     background-color: var(--deep-blue);
 }
 
-/* Home page variant */
+/* Home page background override */
 body.home-body {
     background-color: var(--deep-blue);
 }
@@ -40,11 +40,13 @@ a:hover {
     text-decoration: underline;
 }
 
-.mt-20 { 
-    margin-top: 20px;
-}
+/* Utility spacing */
+.mt-20 { margin-top: 20px; }
 
-/* Buttons (shared across site) */
+/* ============================================
+   BUTTONS (Unified from both sheets — square edges)
+   ============================================ */
+
 .btn-main,
 .btn-primary,
 .btn-orange {
@@ -53,13 +55,14 @@ a:hover {
     color: #111;
     font-weight: 700;
     padding: 10px 26px;
-    border-radius: 8px;
+    border-radius: 0;      /* <-- removed rounding */
     display: inline-flex;
     justify-content: center;
     align-items: center;
     text-decoration: none;
     cursor: pointer;
 }
+
 .btn-main:hover,
 .btn-primary:hover,
 .btn-orange:hover {
@@ -76,10 +79,11 @@ a:hover {
     color: var(--amber);
     font-weight: 700;
     padding: 10px 24px;
-    border-radius: 8px;
+    border-radius: 0;
     text-decoration: none;
     cursor: pointer;
 }
+
 .btn-outline-main:hover,
 .btn-blue:hover,
 .btn-secondary:hover {
@@ -87,8 +91,9 @@ a:hover {
     color: var(--amber);
 }
 
+
 /* ============================================
-   NAVBAR
+   NAVBAR (Sheet 2 — best version)
    ============================================ */
 
 .navbar-custom {
@@ -97,7 +102,6 @@ a:hover {
     box-shadow: 0 2px 5px rgba(0,0,0,0.4);
 }
 
-/* Right-aligned navigation links */
 .navbar-custom .navbar-links {
     display: flex;
     gap: 10px;
@@ -105,7 +109,6 @@ a:hover {
     margin-left: auto;
 }
 
-/* Navbar link pill buttons */
 .navbar-custom .navbar-links a {
     color: var(--light-text);
     font-weight: 600;
@@ -116,20 +119,18 @@ a:hover {
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.navbar-custom .navbar-links a:hover {
+.navbar-custom .navbar-links a:hover,
+.navbar-custom .navbar-links a:focus {
     background-color: rgba(255,255,255,0.08);
     border-color: rgba(255,255,255,0.15);
     color: var(--amber);
-    text-decoration: none;
 }
 
-/* Brand text */
 .navbar-custom .navbar-brand {
     color: var(--light-text) !important;
     font-weight: 700;
 }
 
-/* Signed-in text */
 .signed-in-text {
     margin-left: 15px;
     font-size: 0.95em;
@@ -137,12 +138,15 @@ a:hover {
 }
 
 /* ============================================
-   HERO CARD
+   HERO CARD (Sheet 1 version — cleaner layout)
    ============================================ */
 
 .hero-container {
-    margin-top: 120px;
-    max-width: 800px;
+    margin-top: 5%;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    padding: 0 20px;
 }
 
 .hero-card {
@@ -150,7 +154,8 @@ a:hover {
     padding: 40px 35px;
     border-radius: 10px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.45);
-    margin: 0 auto 40px auto;
+    width: 100%;
+    max-width: 800px;
     text-align: left;
 }
 
@@ -160,7 +165,7 @@ a:hover {
 }
 
 .hero-card .lead {
-    font-size: 1.15em;
+    font-size: 1.1em;
     margin-bottom: 30px;
 }
 
@@ -178,8 +183,36 @@ a:hover {
     margin: 0 6px;
 }
 
+/* HERO-CARD STYLE FOR ALL PAGES */
+.card-blue {
+    background: #022433 !important;     /* hero-card blue */
+    color: var(--light-text) !important;
+    padding: 40px 35px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45) !important;
+}
+
+.card-blue h1,
+.card-blue h2,
+.card-blue h3,
+.card-blue p {
+    color: var(--light-text) !important;
+}
+
+
 /* ============================================
-   SEARCH FORM (listprod.jsp)
+   LOGIN PAGE FIX (Sheet 1)
+   ============================================ */
+
+.hero-card form .form-control {
+    width: 100%;
+    min-height: 30px;
+    margin-top: 10px;
+    border-radius: 4px;
+}
+
+/* ============================================
+   SEARCH FORM (Keep Sheet 1 – better spacing)
    ============================================ */
 
 .search-form {
@@ -194,20 +227,22 @@ a:hover {
 .search-form .search-input {
     flex: 1;
     min-width: 220px;
-    height: 34px;
+    height: 30px;
     padding: 6px 10px;
     border-radius: 4px;
-    border: 1px solid #ccc;
 }
 
 .search-form .search-btn {
+    margin-top: 10px;
     height: 40px;
     padding: 6px 22px;
-    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* ============================================
-   TABLES (used across cart, order confirmation, admin pages)
+   TABLES (Sheet 2 — new branded table system)
    ============================================ */
 
 .scroll-box {
@@ -216,20 +251,16 @@ a:hover {
     border-radius: 8px;
 }
 
-/* General hover fix for dark theme */
+/* Hover fix for dark mode pages */
 .table-hover tbody tr:hover {
     background-color: var(--table-hover) !important;
     color: var(--light-text) !important;
 }
-.table-hover tbody tr:hover a {
-    color: var(--amber) !important;
-}
 
-/* Branded table style (used in Shopping Cart, Order Confirmation) */
 .table-branded {
     width: 100%;
     border-collapse: collapse;
-    background: #ffffff;
+    background: var(--deep-blue) !important;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 2px 10px rgba(0,0,0,0.15);
@@ -239,14 +270,15 @@ a:hover {
     background: var(--amber);
     color: var(--deep-blue);
     padding: 12px;
-    border-bottom: 3px solid var(--princeton);
     font-size: 16px;
     text-align: left;
 }
 
 .table-branded td {
     padding: 12px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid rgba(255,255,255,0.15); /* light divider */
+    color: var(--light-text) !important;             /* readable text */
+    background: var(--deep-blue) !important;         /* deep blue rows */
     font-size: 15px;
 }
 
@@ -254,15 +286,13 @@ a:hover {
     background: #fff7d8;
 }
 
-/* Total row */
 .table-total-row {
     background: #f3f3f3;
     font-weight: bold;
 }
 
-
 /* ============================================
-   PRODUCT PAGE + ORDER CONFIRMATION + CART SHARED
+   PRODUCT / CART / ORDER / CHECKOUT PAGES
    ============================================ */
 
 .page-wrap {
@@ -275,12 +305,9 @@ a:hover {
     box-shadow: 0 5px 25px rgba(0,0,0,0.25);
 }
 
-/* Product container split layout */
 .product-container {
     display: flex;
     gap: 40px;
-    background: var(--white);
-    color: black;
 }
 
 .image-panel {
@@ -288,21 +315,14 @@ a:hover {
     text-align: center;
 }
 
-/* PRODUCT IMAGE ROW (side-by-side images) */
+/* Side-by-side images */
 .image-row {
     display: flex;
     gap: 20px;
     justify-content: center;
 }
 
-.image-row .product-img {
-    width: 100%;
-    max-width: 300px;
-    border-radius: 12px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
-}
-
-
+.image-row .product-img,
 .product-img {
     width: 100%;
     max-width: 360px;
@@ -320,7 +340,6 @@ a:hover {
 .product-title {
     font-size: 32px;
     font-weight: bold;
-    color: var(--deep-blue);
 }
 
 .price-tag {
@@ -330,7 +349,7 @@ a:hover {
     margin-top: 12px;
 }
 
-/* Customer shipping info box */
+/* Customer shipping box */
 .customer-box {
     background: var(--light-gray);
     border-left: 6px solid var(--princeton);
@@ -352,7 +371,7 @@ a:hover {
     margin-bottom: 25px;
 }
 
-/* CHECKOUT FORM */
+/* Checkout form */
 .checkout-form {
     display: flex;
     flex-direction: column;
@@ -360,12 +379,15 @@ a:hover {
     margin-top: 20px;
 }
 
+.checkout-label {
+    font-weight: 600;
+    color: var(--light-text);
+}
+
 .checkout-input {
     padding: 10px 14px;
-    font-size: 1rem;
-    border-radius: 8px;
+    border-radius: 0px;
     border: 1px solid #ccc;
-    max-width: 100%;
 }
 
 .checkout-input:focus {
@@ -379,8 +401,7 @@ a:hover {
     gap: 15px;
 }
 
-
-/* Responsive */
+/* Responsive product layout */
 @media (max-width: 900px) {
     .product-container {
         flex-direction: column;

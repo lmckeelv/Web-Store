@@ -1,38 +1,88 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+
+<%
+    String userName = (String) session.getAttribute("authenticatedUser");
+    String loginMessage = (String) session.getAttribute("loginMessage");
+%>
+
 <!DOCTYPE html>
 <html>
 <head>
-<title>Login Screen</title>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
 
-<div style="margin:0 auto;text-align:center;display:inline">
+<body class="home-body">
 
-<h3>Please Login to System</h3>
+<!-- NAVBAR -->
+<nav class="navbar navbar-inverse navbar-fixed-top navbar-custom">
+    <div class="container">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="index.jsp">
+                Nathan &amp; Laura's Grocery
+            </a>
+        </div>
 
-<%
-// Print prior error login message if present
-if (session.getAttribute("loginMessage") != null)
-	out.println("<p>"+session.getAttribute("loginMessage").toString()+"</p>");
-%>
+        <div class="navbar-links">
+            <a href="listprod.jsp">Shop</a>
+            <a href="listorder.jsp">Orders</a>
+            <a href="customer.jsp">Customer Info</a>
+            <a href="admin.jsp">Admin</a>
 
-<br>
-<form name="MyForm" method=post action="validateLogin.jsp">
-<table style="display:inline">
-<tr>
-	<td><div align="right"><font face="Arial, Helvetica, sans-serif" size="2">Username:</font></div></td>
-	<td><input type="text" name="username"  size=10 maxlength=10></td>
-</tr>
-<tr>
-	<td><div align="right"><font face="Arial, Helvetica, sans-serif" size="2">Password:</font></div></td>
-	<td><input type="password" name="password" size=10 maxlength="10"></td>
-</tr>
-</table>
-<br/>
-<input class="submit" type="submit" name="Submit2" value="Log In">
-</form>
+            <% if (userName == null) { %>
+                <a href="login.jsp">Login</a>
+            <% } else { %>
+                <a href="logout.jsp">Logout</a>
+            <% } %>
+        </div>
+    </div>
+</nav>
 
+<!-- LOGIN CARD -->
+<div class="container hero-container">
+    <div class="hero-card" style="max-width: 450px;">
+
+        <h1>Login</h1>
+        <p class="lead">Please enter your username and password.</p>
+
+        <% if (loginMessage != null) { %>
+            <p style="color: var(--princeton); font-weight: bold;">
+                <%= loginMessage %>
+            </p>
+        <% } %>
+
+        <form method="post" action="validateLogin.jsp">
+
+            <div class="form-group">
+                <label>Username:</label>
+                <input type="text"
+                       name="username"
+                       maxlength="10"
+                       class="form-control"
+                       required>
+            </div>
+
+            <div class="form-group" style="margin-top: 15px;">
+                <label>Password:</label>
+                <input type="password"
+                       name="password"
+                       maxlength="10"
+                       class="form-control"
+                       required>
+            </div>
+
+            <div style="margin-top: 25px;">
+                <button type="submit" class="btn btn-main btn-lg" style="width: 100%;">
+                    Log In
+                </button>
+            </div>
+
+        </form>
+    </div>
 </div>
 
 </body>
 </html>
-

@@ -8,14 +8,14 @@
 <!-- Deep blue background -->
 <body class="home-body">
 
-<div class="page-wrap" style="max-width: 600px;">
+<div class="page-wrap card-blue" style="max-width: 600px;">
 
     <h1>Checkout</h1>
     <p>Please enter your customer ID to complete your order.</p>
 
     <form method="get" action="order.jsp" class="checkout-form">
 
-        <label for="customerId" style="font-weight: 600; color: var(--deep-blue);">
+        <label for="customerId" style="checkout-label">
             Customer ID
         </label>
 

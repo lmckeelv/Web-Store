@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="css/styles.css">
 
 <style>
-/* Force the section headers to stay full amber */
+
+/* Amber section headers */
 .profile-header-bar {
     background: var(--amber) !important;
     color: var(--deep-blue) !important;
@@ -21,7 +22,7 @@
     margin-bottom: 0;
 }
 
-/* Remove top rounding from the table on this page */
+/* Remove top rounding so headers attach cleanly */
 .profile-card-wrapper .table-branded {
     border-top-left-radius: 0 !important;
     border-top-right-radius: 0 !important;
@@ -29,44 +30,69 @@
     border-bottom-right-radius: 12px !important;
 }
 
-/* Clean white rows throughout the table */
+/* Deep blue rows (match global table style) */
 .profile-table th,
 .profile-table td {
-    background: var(--white) !important;
-    color: #222 !important;
+    background: var(--deep-blue) !important;
+    color: var(--light-text) !important;
     padding: 12px 16px !important;
-    border-bottom: 1px solid #ddd !important;
+    border-bottom: 1px solid rgba(255,255,255,0.15) !important;
 }
 
-/* No hover shading */
-.profile-table tr:hover td {
-    background: var(--white) !important;
-}
-
-/* No alternating tint */
-.profile-table tr:nth-child(even) td {
-    background: var(--white) !important;
-}
-
-/* Amber divider between label and value */
+/* Amber label divider */
 .profile-table th {
-    border-right: 2px solid var(--amber) !important;
+    border-right: 1px solid rgba(255,255,255,0.15) !important;
 }
 
-/* Prevent first row from inheriting any accidental tint */
+/* First row stays correct color (deep blue) */
 .profile-table tr:first-child th {
-    background: var(--white) !important;
-    color: #222 !important;
+    background: var(--deep-blue) !important;
+    color: var(--light-text) !important;
 }
+
 </style>
 
 </head>
 
 <body class="home-body">
 
+<!-- ===========================
+     NAVBAR
+     =========================== -->
 <%
     String userName = (String) session.getAttribute("authenticatedUser");
+%>
 
+<nav class="navbar navbar-inverse navbar-fixed-top navbar-custom">
+    <div class="container">
+
+        <div class="navbar-header">
+            <a class="navbar-brand" href="index.jsp">
+                Nathan &amp; Laura's Grocery
+            </a>
+        </div>
+
+        <div class="navbar-links">
+            <a href="listprod.jsp">Shop</a>
+            <a href="listorder.jsp">Orders</a>
+            <a href="customer.jsp">Customer Info</a>
+            <a href="admin.jsp">Admin</a>
+
+            <% if (userName == null) { %>
+                <a href="login.jsp">Login</a>
+            <% } else { %>
+                <a href="logout.jsp">Logout</a>
+            <% } %>
+        </div>
+
+    </div>
+</nav>
+
+<!-- ===========================
+     PAGE CONTENT
+     =========================== -->
+
+<%
     if (userName == null) {
         response.sendRedirect("login.jsp");
         return;
@@ -78,7 +104,7 @@
            state = "", postal = "", country = "";
 %>
 
-<div class="page-wrap">
+<div class="page-wrap card-blue">
 
 <%
     try (Connection con = DriverManager.getConnection(url, uid, pw)) {
@@ -155,6 +181,7 @@
 
         rst.close();
         pstmt.close();
+
     } catch (SQLException ex) {
 %>
 

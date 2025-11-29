@@ -1,6 +1,8 @@
 <%@ page import="java.sql.*" %>
 <%@ page import="java.text.NumberFormat" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF8"%>
+<%@ include file="auth.jsp" %>
+<%@ include file="jdbc.jsp" %>
 
 <!DOCTYPE html>
 <html>
@@ -9,11 +11,40 @@
 <link rel="stylesheet" href="css/styles.css">
 </head>
 
-<%@ include file="header.jsp" %>
-<!-- Use your deep-blue background -->
 <body class="home-body">
 
-<div class="page-wrap">
+<!-- NAVBAR -->
+<nav class="navbar navbar-inverse navbar-fixed-top navbar-custom">
+    <div class="container">
+
+        <div class="navbar-header">
+            <a class="navbar-brand" href="index.jsp">
+                Nathan &amp; Laura's Grocery
+            </a>
+        </div>
+
+        <div class="navbar-links">
+            <a href="listprod.jsp">Shop</a>
+            <a href="listorder.jsp">Orders</a>
+            <a href="customer.jsp">Customer Info</a>
+            <a href="admin.jsp">Admin</a>
+
+            <% 
+                String userName = (String) session.getAttribute("authenticatedUser");
+                if (userName == null) { 
+            %>
+                <a href="login.jsp">Login</a>
+            <% } else { %>
+                <a href="logout.jsp">Logout</a>
+            <% } %>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- PAGE CONTENT -->
+<div class="page-wrap card-blue">
 
 <h1>Order List</h1>
 
@@ -24,29 +55,24 @@ try {
     out.println("ClassNotFoundException: " + e); 
 }
 
-String url = "jdbc:sqlserver://cosc304_sqlserver:1433;DatabaseName=orders;TrustServerCertificate=True";
-String uid = "sa";
-String pw  = "304#sa#pw";
-
 NumberFormat currFormat = NumberFormat.getCurrencyInstance();
 
-Connection con = null;
-Statement stmt = null;
-PreparedStatement pstmt = null;
+try (Connection con = DriverManager.getConnection(url, uid, pw);
+     Statement stmt = con.createStatement()) {
 
-try {
-    con = DriverManager.getConnection(url, uid, pw);
-    stmt = con.createStatement();
+    String sql = 
+        "SELECT os.orderId, os.orderDate, os.customerId, " +
+        "(c.firstName + ' ' + c.lastName) AS customerName, os.totalAmount " +
+        "FROM ordersummary os " +
+        "JOIN customer c ON os.customerId = c.customerId " +
+        "ORDER BY os.orderId ASC";
 
-    String sql = "SELECT os.orderId, os.orderDate, os.customerId, " +
-                 " (c.firstName + ' ' + c.lastName) AS customerName, os.totalAmount " +
-                 "FROM ordersummary os JOIN customer c ON os.customerId = c.customerId " +
-                 "ORDER BY os.orderId ASC";
-
-    String sql2 = "SELECT productId, quantity, price FROM orderproduct WHERE orderId = ? ORDER BY productId";
+    String sql2 = 
+        "SELECT productId, quantity, price FROM orderproduct " +
+        "WHERE orderId = ? ORDER BY productId";
 
     ResultSet rst = stmt.executeQuery(sql);
-    pstmt = con.prepareStatement(sql2);
+    PreparedStatement pstmt = con.prepareStatement(sql2);
 
     while (rst.next()) {
         int orderId = rst.getInt("orderId");
@@ -56,7 +82,7 @@ try {
      ORDER CARD
      =============================== -->
 <div class="order-card" style="
-    background:white;
+    background: #023147;
     padding:25px;
     border-radius:16px;
     margin-bottom:35px;
@@ -86,15 +112,13 @@ try {
     <div class="product-title" style="
         font-size:22px;
         font-weight:700;
-        color:var(--deep-blue);
-        margin-bottom:10px;
+        margin-bottom:12px;
     ">
         Products in Order #<%= orderId %>
     </div>
 
     <!-- PRODUCT TABLE -->
     <table class="table-branded">
-
         <tr>
             <th>Product Id</th>
             <th>Quantity</th>
@@ -104,24 +128,21 @@ try {
         <%
             pstmt.setInt(1, orderId);
             ResultSet rst2 = pstmt.executeQuery();
-
             while (rst2.next()) {
         %>
-
         <tr>
             <td><%= rst2.getInt("productId") %></td>
             <td><%= rst2.getInt("quantity") %></td>
             <td><%= currFormat.format(rst2.getDouble("price")) %></td>
         </tr>
-
         <% } rst2.close(); %>
 
     </table>
 
-</div> <!-- End Order Card -->
+</div> <!-- END ORDER CARD -->
 
 <%
-    } // End result loop
+    } // end main loop
 } catch (SQLException ex) {
 %>
 

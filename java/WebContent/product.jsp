@@ -14,7 +14,37 @@
 <!-- Deep blue background -->
 <body class="home-body">
 
-<%@ include file="header.jsp" %>
+<%
+    String userName = (String) session.getAttribute("authenticatedUser");
+%>
+
+<!-- ===========================
+     NAVBAR (full theme-aligned)
+     =========================== -->
+<nav class="navbar navbar-inverse navbar-fixed-top navbar-custom">
+    <div class="container">
+
+        <div class="navbar-header">
+            <a class="navbar-brand" href="index.jsp">
+                Nathan &amp; Laura's Grocery
+            </a>
+        </div>
+
+        <div class="navbar-links">
+            <a href="listprod.jsp">Shop</a>
+            <a href="listorder.jsp">Orders</a>
+            <a href="customer.jsp">Customer Info</a>
+            <a href="admin.jsp">Admin</a>
+
+            <% if (userName == null) { %>
+                <a href="login.jsp">Login</a>
+            <% } else { %>
+                <a href="logout.jsp">Logout</a>
+            <% } %>
+        </div>
+
+    </div>
+</nav>
 
 <%
 String id = request.getParameter("id");
@@ -51,8 +81,9 @@ try {
             return;
         }
 
-        addCartLink = "addcart.jsp?id=" + id + "&name=" +
-                      URLEncoder.encode(productName, "UTF-8") + "&price=" + price;
+        addCartLink = "addcart.jsp?id=" + id +
+                      "&name=" + URLEncoder.encode(productName, "UTF-8") +
+                      "&price=" + price;
     }
 
 } catch (Exception ex) {
@@ -64,33 +95,33 @@ try {
 }
 %>
 
-
-<div class="page-wrap">
+<!-- ===========================
+     MAIN PAGE CONTENT
+     =========================== -->
+<div class="page-wrap card-blue">
 
     <div class="product-container">
 
-        <!-- LEFT: IMAGES (Side-by-side) -->
+        <!-- LEFT SIDE — IMAGES -->
         <div class="image-panel">
-
             <div class="image-row">
 
-                <%-- URL Image (shown if valid) --%>
+                <%-- URL IMAGE (shown if valid) --%>
                 <% if (imgUrl != null && !imgUrl.trim().equals("")) { %>
                     <img src="<%= imgUrl %>"
                          class="product-img"
                          onerror="this.style.display='none'">
                 <% } %>
 
-                <%-- DB Image (shown unless broken) --%>
+                <%-- DB IMAGE FALLBACK --%>
                 <img src="displayImage.jsp?id=<%= id %>"
                      class="product-img"
                      onerror="this.style.display='none'">
 
             </div>
-
         </div>
 
-        <!-- RIGHT: DETAILS -->
+        <!-- RIGHT SIDE — DETAILS -->
         <div class="details-panel">
 
             <div>
