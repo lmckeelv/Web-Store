@@ -1,27 +1,29 @@
 <%@ page import="java.text.NumberFormat" %>
+<%@ page import="java.sql.*" %>
 <%@ include file="jdbc.jsp" %>
 
 <!DOCTYPE html>
 <html>
 <head>
-<title>Administrator Page</title>
+<title>Administrator Sales Report</title>
+<link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+
+<!-- Deep blue background -->
+<body class="home-body">
+
+<div class="page-wrap">
 
 <%
-// TODO: Include files auth.jsp and jdbc.jsp
-
-//Checking User State
-if (session.getAttribute("authenticatedUser") == null) {
+    // Authentication check
+    if (session.getAttribute("authenticatedUser") == null) {
         response.sendRedirect("login.jsp");
         return;
     }
-%>
-<%
 
-// TODO: Write SQL query that prints out total order amount by day
+    NumberFormat curr = NumberFormat.getCurrencyInstance();
 
-try {
+    try {
         Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
         String url = "jdbc:sqlserver://cosc304_sqlserver:1433;DatabaseName=orders;TrustServerCertificate=True";
         String uid = "sa";
@@ -29,39 +31,59 @@ try {
 
         try (Connection con = DriverManager.getConnection(url, uid, pw)) {
 
-            String sql = "SELECT CAST(orderDate AS DATE) as orderDate, SUM(totalAmount) as totalOrderAmount FROM ordersummary GROUP BY CAST(orderDate AS DATE) ORDER BY CAST(orderDate AS DATE) ASC";
+            String sql = 
+                "SELECT CAST(orderDate AS DATE) AS orderDate, " +
+                "SUM(totalAmount) AS totalOrderAmount " +
+                "FROM ordersummary " +
+                "GROUP BY CAST(orderDate AS DATE) " +
+                "ORDER BY CAST(orderDate AS DATE) ASC";
 
             PreparedStatement pstmt = con.prepareStatement(sql);
-
             ResultSet rst = pstmt.executeQuery();
+%>
 
-            // Print Table and Header
-            out.println("<h2>Administrator Sales Report By Day</h2>");
-            out.println("<table border='1' cellpadding='5'>");
-            out.println("<tr><th>Date</th><th>Total Amount</th></tr>");
-            
-            NumberFormat curr = NumberFormat.getCurrencyInstance();
+    <h1>Administrator Sales Report</h1>
+    <p class="summary-heading">Total Sales Amount by Day</p>
+
+    <!-- Branded table -->
+    <table class="table-branded">
+        <tr>
+            <th>Date</th>
+            <th>Total Amount</th>
+        </tr>
+
+        <%
             while (rst.next()) {
                 String date = rst.getString("orderDate");
-                double total = rst.getDouble("totalOrderAmount");
+                double totalAmt = rst.getDouble("totalOrderAmount");
+        %>
 
-                out.println("<tr>");
-                out.println("<td>" + date + "</td>");
-                out.println("<td>" + curr.format(total) + "</td>");
-                out.println("</tr>");
-            }
+        <tr>
+            <td><%= date %></td>
+            <td><%= curr.format(totalAmt) %></td>
+        </tr>
 
-            out.println("</table>");
+        <% } %>
+
+    </table>
+
+    <div class="button-row" style="margin-top: 25px;">
+        <a href="index.jsp" class="btn-secondary">Back to Home</a>
+    </div>
+
+<%
         }
-
     } catch (Exception ex) {
-            out.println("<h3 style='color:red;'>Error: " + ex.getMessage() + "</h3>");
-            ex.printStackTrace();
-    }
-
-
 %>
+
+    <h3 style="color: var(--princeton);">Error: <%= ex.getMessage() %></h3>
+
+<%
+        ex.printStackTrace();
+    }
+%>
+
+</div>
 
 </body>
 </html>
-
