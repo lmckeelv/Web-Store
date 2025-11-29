@@ -16,7 +16,37 @@
 <!-- Deep blue background -->
 <body class="home-body">
 
-<%@ include file="header.jsp" %>
+<%
+    String userName = (String) session.getAttribute("authenticatedUser");
+%>
+
+<!-- ===========================
+     NAVBAR (full themed header)
+     =========================== -->
+<nav class="navbar navbar-inverse navbar-fixed-top navbar-custom">
+    <div class="container">
+
+        <div class="navbar-header">
+            <a class="navbar-brand" href="index.jsp">
+                Nathan &amp; Laura's Grocery
+            </a>
+        </div>
+
+        <div class="navbar-links">
+            <a href="listprod.jsp">Shop</a>
+            <a href="listorder.jsp">Orders</a>
+            <a href="customer.jsp">Customer Info</a>
+            <a href="admin.jsp">Admin</a>
+
+            <% if (userName == null) { %>
+                <a href="login.jsp">Login</a>
+            <% } else { %>
+                <a href="logout.jsp">Logout</a>
+            <% } %>
+        </div>
+
+    </div>
+</nav>
 
 <%
 String custId = request.getParameter("customerId");
@@ -25,7 +55,7 @@ HashMap<String, ArrayList<Object>> productList =
     (HashMap<String, ArrayList<Object>>) session.getAttribute("productList");
 %>
 
-<div class="page-wrap">
+<div class="page-wrap card-blue">
 
 <%
 if (custId == null || custId.trim().equals("")) {
@@ -114,7 +144,8 @@ try {
         /* ===============================
            INSERT ORDER PRODUCTS
            =============================== */
-        String insertItemSQL = "INSERT INTO orderproduct (orderId, productId, quantity, price) VALUES (?, ?, ?, ?)";
+        String insertItemSQL =
+            "INSERT INTO orderproduct (orderId, productId, quantity, price) VALUES (?, ?, ?, ?)";
         PreparedStatement itemStmt = con.prepareStatement(insertItemSQL);
 
         Iterator<Map.Entry<String, ArrayList<Object>>> iter = productList.entrySet().iterator();
@@ -151,7 +182,7 @@ try {
 %>
 
 <!-- =============================================
-     CONFIRMATION UI (fully restyled)
+     CONFIRMATION UI
      ============================================= -->
 
 <h1>Order Confirmation</h1>

@@ -12,7 +12,7 @@
     <title>Login</title>
 
     <link rel="stylesheet" href="bootstrap.min.css">
-    <link rel="stylesheet" href="css/styles2.css">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body class="home-body">

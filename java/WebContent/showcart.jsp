@@ -17,7 +17,37 @@
 <!-- NEW: ensures correct deep-blue background -->
 <body class="home-body">
 
-<%@ include file="header.jsp" %>
+<%
+    String userName = (String) session.getAttribute("authenticatedUser");
+%>
+
+<!-- ===========================
+     NAVBAR (full site header)
+     =========================== -->
+<nav class="navbar navbar-inverse navbar-fixed-top navbar-custom">
+    <div class="container">
+
+        <div class="navbar-header">
+            <a class="navbar-brand" href="index.jsp">
+                Nathan &amp; Laura's Grocery
+            </a>
+        </div>
+
+        <div class="navbar-links">
+            <a href="listprod.jsp">Shop</a>
+            <a href="listorder.jsp">Orders</a>
+            <a href="customer.jsp">Customer Info</a>
+            <a href="admin.jsp">Admin</a>
+
+            <% if (userName == null) { %>
+                <a href="login.jsp">Login</a>
+            <% } else { %>
+                <a href="logout.jsp">Logout</a>
+            <% } %>
+        </div>
+
+    </div>
+</nav>
 
 <%
     @SuppressWarnings({"unchecked"})
@@ -27,7 +57,7 @@
     NumberFormat currFormat = NumberFormat.getCurrencyInstance();
 %>
 
-<div class="page-wrap">
+<div class="page-wrap card-blue">
 
 <%
     if (productList == null || productList.isEmpty()) {
@@ -44,7 +74,6 @@
 
     <h1>Your Shopping Cart</h1>
 
-    <!-- Correct table class -->
     <table class="table-branded">
         <tr>
             <th>Product Id</th>
@@ -57,6 +86,7 @@
         <%
             Iterator<Map.Entry<String, ArrayList<Object>>> it = productList.entrySet().iterator();
             while (it.hasNext()) {
+
                 Map.Entry<String, ArrayList<Object>> entry = it.next();
                 ArrayList<Object> product = entry.getValue();
 
@@ -86,11 +116,10 @@
 
     </table>
 
-	<div class="mt-3">
+	<div class="mt-20">
 		<a href="checkout.jsp" class="btn-primary">Check Out</a>
 		<a href="listprod.jsp" class="btn-secondary">Continue Shopping</a>
 	</div>
-
 
 <%
     }
