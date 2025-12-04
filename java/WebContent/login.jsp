@@ -54,6 +54,11 @@
             </p>
         <% } %>
 
+        <p style="margin-top: 15px;">
+        New customer?
+        <a href="createAccount.jsp">Create an account</a>
+        </p>
+
         <form method="post" action="validateLogin.jsp">
 
             <div class="form-group">

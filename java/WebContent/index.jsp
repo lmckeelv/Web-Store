@@ -64,11 +64,24 @@
         </div>
 
         <div class="hero-links">
-            <a href="listorder.jsp">List All Orders</a>
-            <span>&middot;</span>
-            <a href="customer.jsp">Customer Info</a>
-            <span>&middot;</span>
-            <a href="admin.jsp">Administrators</a>
+
+            <% if (userName != null) { %>
+
+                <a href="listorder.jsp">List All Orders</a>
+                <span>&middot;</span>
+
+                <a href="editAccount.jsp">Edit Account</a>
+                <span>&middot;</span>
+
+                <a href="customer.jsp">Customer Info</a>
+
+                <% if ("admin".equalsIgnoreCase(userName)) { %>
+                    <span>&middot;</span>
+                    <a href="admin.jsp">Administrators</a>
+                <% } %>
+
+            <% }  %>
+
         </div>
 
         <hr>
