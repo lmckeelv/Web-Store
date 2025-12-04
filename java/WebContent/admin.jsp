@@ -104,6 +104,7 @@
 
     <div class="button-row" style="margin-top: 25px;">
         <a href="index.jsp" class="btn-secondary">Back to Home</a>
+        <a href="addprod.jsp" class="btn-secondary">Add Product</a>
     </div>
 
 <%
