@@ -17,29 +17,7 @@
 
 <body class="home-body">
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-inverse navbar-fixed-top navbar-custom">
-    <div class="container">
-        <div class="navbar-header">
-            <a class="navbar-brand" href="index.jsp">
-                Nathan &amp; Laura's Grocery
-            </a>
-        </div>
-
-        <div class="navbar-links">
-            <a href="listprod.jsp">Shop</a>
-            <a href="listorder.jsp">Orders</a>
-            <a href="customer.jsp">Customer Info</a>
-            <a href="admin.jsp">Admin</a>
-
-            <% if (userName == null) { %>
-                <a href="login.jsp">Login</a>
-            <% } else { %>
-                <a href="logout.jsp">Logout</a>
-            <% } %>
-        </div>
-    </div>
-</nav>
+<%@ include file="navbar.jsp" %>
 
 <!-- LOGIN CARD -->
 <div class="container hero-container">
@@ -53,6 +31,11 @@
                 <%= loginMessage %>
             </p>
         <% } %>
+
+        <p style="margin-top: 15px;">
+        New customer?
+        <a href="createAccount.jsp">Create an account</a>
+        </p>
 
         <form method="post" action="validateLogin.jsp">
 

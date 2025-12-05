@@ -17,28 +17,7 @@
 
 <body class="home-body">
 
-<nav class="navbar navbar-inverse navbar-fixed-top navbar-custom">
-    <div class="container">
-        <div class="navbar-header">
-            <a class="navbar-brand" href="index.jsp">
-                Nathan &amp; Laura's Grocery
-            </a>
-        </div>
-
-        <div class="navbar-links">
-            <a href="listprod.jsp">Shop</a>
-            <a href="listorder.jsp">Orders</a>
-            <a href="customer.jsp">Customer Info</a>
-            <a href="admin.jsp">Admin</a>
-
-            <% if (userName == null) { %>
-                <a href="login.jsp">Login</a>
-            <% } else { %>
-                <a href="logout.jsp">Logout</a>
-            <% } %>
-        </div>
-    </div>
-</nav>
+<%@ include file="navbar.jsp" %>
 
 <div class="container hero-container">
     <div class="hero-card">
@@ -64,11 +43,24 @@
         </div>
 
         <div class="hero-links">
-            <a href="listorder.jsp">List All Orders</a>
-            <span>&middot;</span>
-            <a href="customer.jsp">Customer Info</a>
-            <span>&middot;</span>
-            <a href="admin.jsp">Administrators</a>
+
+            <% if (userName != null) { %>
+
+                <a href="listorder.jsp">List All Orders</a>
+                <span>&middot;</span>
+
+                <a href="editAccount.jsp">Edit Account</a>
+                <span>&middot;</span>
+
+                <a href="customer.jsp">Customer Info</a>
+
+                <% if ("admin".equalsIgnoreCase(userName)) { %>
+                    <span>&middot;</span>
+                    <a href="admin.jsp">Administrators</a>
+                <% } %>
+
+            <% }  %>
+
         </div>
 
         <hr>

@@ -4,6 +4,8 @@
 <%@ include file="auth.jsp" %>
 <%@ include file="jdbc.jsp" %>
 
+<% String userName = (String) session.getAttribute("authenticatedUser"); %>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -13,35 +15,7 @@
 
 <body class="home-body">
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-inverse navbar-fixed-top navbar-custom">
-    <div class="container">
-
-        <div class="navbar-header">
-            <a class="navbar-brand" href="index.jsp">
-                Nathan &amp; Laura's Grocery
-            </a>
-        </div>
-
-        <div class="navbar-links">
-            <a href="listprod.jsp">Shop</a>
-            <a href="listorder.jsp">Orders</a>
-            <a href="customer.jsp">Customer Info</a>
-            <a href="admin.jsp">Admin</a>
-
-            <% 
-                String userName = (String) session.getAttribute("authenticatedUser");
-                if (userName == null) { 
-            %>
-                <a href="login.jsp">Login</a>
-            <% } else { %>
-                <a href="logout.jsp">Logout</a>
-            <% } %>
-        </div>
-
-    </div>
-</nav>
-
+<%@ include file="navbar.jsp" %>
 
 <!-- PAGE CONTENT -->
 <div class="page-wrap card-blue">
@@ -60,12 +34,19 @@ NumberFormat currFormat = NumberFormat.getCurrencyInstance();
 try (Connection con = DriverManager.getConnection(url, uid, pw);
      Statement stmt = con.createStatement()) {
 
+    boolean isAdmin = "admin".equalsIgnoreCase(userName);
+
     String sql = 
         "SELECT os.orderId, os.orderDate, os.customerId, " +
         "(c.firstName + ' ' + c.lastName) AS customerName, os.totalAmount " +
         "FROM ordersummary os " +
-        "JOIN customer c ON os.customerId = c.customerId " +
-        "ORDER BY os.orderId ASC";
+        "JOIN customer c ON os.customerId = c.customerId ";
+
+    if (!isAdmin) {
+        sql += "WHERE c.userid = '" + userName + "' ";
+    }
+
+    sql += "ORDER BY os.orderId ASC";
 
     String sql2 = 
         "SELECT productId, quantity, price FROM orderproduct " +
