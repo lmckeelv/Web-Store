@@ -3,6 +3,8 @@
 <%@ include file="auth.jsp" %>
 <%@ include file="jdbc.jsp" %>
 
+<% String userName = (String) session.getAttribute("authenticatedUser"); %>
+
 <!DOCTYPE html>
 <html>
 <head>

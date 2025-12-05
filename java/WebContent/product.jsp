@@ -5,6 +5,8 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF8"%>
 <%@ include file="jdbc.jsp" %>
 
+<% String userName = (String) session.getAttribute("authenticatedUser"); %>
+
 <!DOCTYPE html>
 <html>
 <head>

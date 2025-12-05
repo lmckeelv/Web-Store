@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%
-    String userName = (String) session.getAttribute("authenticatedUser");
+    String currUser = (String) session.getAttribute("authenticatedUser");
 %>
 
 <!-- ===========================
@@ -22,7 +22,7 @@
             <a href="customer.jsp">Customer Info</a>
             <a href="admin.jsp">Admin</a>
 
-            <% if (userName == null) { %>
+            <% if (currUser == null) { %>
                 <a href="login.jsp">Login</a>
             <% } else { %>
                 <a href="logout.jsp">Logout</a>
