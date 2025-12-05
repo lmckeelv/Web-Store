@@ -4,6 +4,20 @@
 
 <%
     String userName = (String) session.getAttribute("authenticatedUser");
+
+    String name = request.getParameter("productName");
+    String selectedCategory = request.getParameter("categoryId");
+
+    try { 
+        Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
+    } 
+    catch (ClassNotFoundException e) {
+        out.println("ClassNotFoundException: " + e);
+    }
+
+    String url = "jdbc:sqlserver://cosc304_sqlserver:1433;DatabaseName=orders;TrustServerCertificate=True";
+    String uid = "sa";
+    String pw  = "304#sa#pw";
 %>
 
 <!DOCTYPE html>
@@ -14,6 +28,17 @@
 
     <link rel="stylesheet" href="bootstrap.min.css">
     <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        .category-select {
+            height: 38px;         
+            padding: 6px 10px;
+            font-size: 14px;
+            border-radius: 6px;
+            max-width: 220px;    
+            margin-top: 10px;
+        }
+    </style>
 </head>
 
 <body class="home-body">
@@ -29,50 +54,84 @@
 
         <!-- SEARCH BAR -->
         <form method="get" action="listprod.jsp" class="search-form">
-    <input type="text"
-           name="productName"
-           class="form-control search-input"
-           placeholder="Search by product name..."
-           value="<%= request.getParameter("productName") != null ? request.getParameter("productName") : "" %>">
 
-    <button class="btn btn-main search-btn" type="submit">Submit</button>
+            <input type="text"
+                   name="productName"
+                   class="form-control search-input"
+                   placeholder="Search by product name..."
+                   value="<%= name != null ? name : "" %>">
 
-    <button class="btn btn-outline-main search-btn" type="button"
-            onclick="window.location='listprod.jsp'">
-        Reset
-    </button>
-</form>
+            <select name="categoryId" class="category-select form-control">
+                <option value="">All categories</option>
 
+                <%
+                    try (Connection catCon = DriverManager.getConnection(url, uid, pw);
+                         PreparedStatement catStmt = catCon.prepareStatement(
+                             "SELECT categoryId, categoryName FROM category ORDER BY categoryName");
+                         ResultSet catRs = catStmt.executeQuery()) {
+
+                        while (catRs.next()) {
+                            int cid = catRs.getInt("categoryId");
+                            String cname = catRs.getString("categoryName");
+                            String sel = (selectedCategory != null &&
+                                          selectedCategory.equals(String.valueOf(cid)))
+                                          ? "selected" : "";
+                %>
+                    <option value="<%= cid %>" <%= sel %>><%= cname %></option>
+                <%
+                        }
+                    } catch (SQLException e) {
+                        out.println(e.getMessage());
+                    }
+                %>
+            </select>
+
+            <button class="btn btn-main search-btn" type="submit">Submit</button>
+
+            <button class="btn btn-outline-main search-btn" type="button"
+                    onclick="window.location='listprod.jsp'">
+                Reset
+            </button>
+        </form>
 
         <%
-            String name = request.getParameter("productName");
-
-            try { Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver"); }
-            catch (ClassNotFoundException e) { out.println("ClassNotFoundException: " + e); }
-
-            String url = "jdbc:sqlserver://cosc304_sqlserver:1433;DatabaseName=orders;TrustServerCertificate=True";
-            String uid = "sa";
-            String pw  = "304#sa#pw";
-
             NumberFormat currFormat = NumberFormat.getCurrencyInstance();
 
-            try {
-                Connection con = DriverManager.getConnection(url, uid, pw);
+            try (Connection con = DriverManager.getConnection(url, uid, pw)) {
 
-                String sql = "SELECT productId, productName, productPrice " +
-                             "FROM product WHERE productName LIKE ? ORDER BY productId";
+                String sql = "SELECT productId, productName, productPrice FROM product WHERE productName LIKE ? ";
+
+                boolean filterByCategory = selectedCategory != null && !selectedCategory.trim().isEmpty();
+
+                if (filterByCategory) {
+                    sql += "AND categoryId = ? ";
+                }
+
+                sql += "ORDER BY productId";
 
                 PreparedStatement pstmt = con.prepareStatement(sql);
 
                 name = (name == null) ? "" : name.trim();
                 pstmt.setString(1, "%" + name + "%");
 
+                if (filterByCategory) {
+                    pstmt.setInt(2, Integer.parseInt(selectedCategory));
+                }
+
                 ResultSet rst = pstmt.executeQuery();
         %>
 
         <!-- RESULTS TITLE -->
         <h2>
-            <%= name.isEmpty() ? "All Products" : "Products containing '" + name + "'" %>
+            <%
+                if (filterByCategory) {
+                    out.print("Products in selected category");
+                } else if (name.isEmpty()) {
+                    out.print("All Products");
+                } else {
+                    out.print("Products containing '" + name + "'");
+                }
+            %>
         </h2>
 
         <!-- PRODUCT TABLE -->
@@ -92,16 +151,16 @@
                         String prodName = rst.getString("productName");
                         double price = rst.getDouble("productPrice");
 
-                        String link = "addcart.jsp?id=" + id +
-                                      "&name=" + URLEncoder.encode(prodName, "UTF-8") +
-                                      "&price=" + price;
+                        String cartLink = "addcart.jsp?id=" + id +
+                                          "&name=" + URLEncoder.encode(prodName, "UTF-8") +
+                                          "&price=" + price;
 
                         String prodLink = "product.jsp?id=" + id;
                 %>
 
                 <tr>
                     <td>
-                        <a href="<%= link %>" style="color: var(--amber); font-weight: bold;">
+                        <a href="<%= cartLink %>" style="color: var(--amber); font-weight: bold;">
                             Add to Cart
                         </a>
                         &nbsp;•&nbsp;
@@ -121,7 +180,6 @@
         <%
                 rst.close();
                 pstmt.close();
-                con.close();
             } catch (SQLException ex) {
                 out.println("<p>Error: " + ex + "</p>");
             }
