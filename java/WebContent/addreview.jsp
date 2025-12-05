@@ -44,23 +44,64 @@
                 if (customerId == -1) {
                     message = "Could not find your customer record.";
                 } else {
-                    String insertSql =
-                        "INSERT INTO review (reviewRating, reviewDate, customerId, productId, reviewComment) " +
-                        "VALUES (?, GETDATE(), ?, ?, ?)";
 
-                    try (PreparedStatement ins = con.prepareStatement(insertSql)) {
-                        ins.setInt(1, rating);
-                        ins.setInt(2, customerId);
-                        ins.setInt(3, productId);
-                        ins.setString(4, comment);
+                    String purchaseSql =
+                        "SELECT COUNT(*) " +
+                        "FROM ordersummary os " +
+                        "JOIN orderproduct op ON os.orderId = op.orderId " +
+                        "WHERE os.customerId = ? AND op.productId = ?";
 
-                        ins.executeUpdate();
+                    boolean hasPurchased = false;
+                    try (PreparedStatement ps = con.prepareStatement(purchaseSql)) {
+                        ps.setInt(1, customerId);
+                        ps.setInt(2, productId);
+                        try (ResultSet rs = ps.executeQuery()) {
+                            if (rs.next() && rs.getInt(1) > 0) {
+                                hasPurchased = true;
+                            }
+                        }
                     }
 
-                    closeConnection();
+                    if (!hasPurchased) {
+                        message = "You can only review products you have purchased.";
+                    } else {
 
-                    response.sendRedirect("product.jsp?id=" + productId);
-                    return;
+                        String checkSql =
+                            "SELECT COUNT(*) FROM review " +
+                            "WHERE customerId = ? AND productId = ?";
+
+                        boolean alreadyReviewed = false;
+                        try (PreparedStatement cs = con.prepareStatement(checkSql)) {
+                            cs.setInt(1, customerId);
+                            cs.setInt(2, productId);
+                            try (ResultSet rs = cs.executeQuery()) {
+                                if (rs.next() && rs.getInt(1) > 0) {
+                                    alreadyReviewed = true;
+                                }
+                            }
+                        }
+
+                        if (alreadyReviewed) {
+                            message = "You have already submitted a review for this product.";
+                        } else {
+                            String insertSql =
+                                "INSERT INTO review (reviewRating, reviewDate, customerId, productId, reviewComment) " +
+                                "VALUES (?, GETDATE(), ?, ?, ?)";
+
+                            try (PreparedStatement ins = con.prepareStatement(insertSql)) {
+                                ins.setInt(1, rating);
+                                ins.setInt(2, customerId);
+                                ins.setInt(3, productId);
+                                ins.setString(4, comment);
+                                ins.executeUpdate();
+                            }
+
+                            closeConnection();
+
+                            response.sendRedirect("product.jsp?id=" + productId);
+                            return;
+                        }
+                    }
                 }
 
                 closeConnection();

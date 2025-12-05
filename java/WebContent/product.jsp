@@ -1,6 +1,7 @@
 <%@ page import="java.util.HashMap" %>
 <%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.net.URLEncoder" %>
+<%@ page import="java.sql.*" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF8"%>
 <%@ include file="jdbc.jsp" %>
 
@@ -121,7 +122,6 @@ try {
             </div>
         </div>
 
-        <!-- RIGHT SIDE — DETAILS -->
         <div class="details-panel">
 
             <div>
@@ -140,8 +140,123 @@ try {
 
         </div>
 
-    </div>
-</div>
+    </div> 
+
+    <div class="review-section" style="margin-top: 40px;">
+
+        <h2>Reviews</h2>
+
+        <%
+            try {
+                Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
+                String rurl = "jdbc:sqlserver://cosc304_sqlserver:1433;DatabaseName=orders;TrustServerCertificate=True";
+                String ruid = "sa";
+                String rpw  = "304#sa#pw";
+
+                try (Connection con2 = DriverManager.getConnection(rurl, ruid, rpw)) {
+                    String reviewSql =
+                        "SELECT r.reviewRating, r.reviewDate, r.reviewComment, " +
+                        "       c.firstName, c.lastName " +
+                        "FROM review r " +
+                        "JOIN customer c ON r.customerId = c.customerId " +
+                        "WHERE r.productId = ? " +
+                        "ORDER BY r.reviewDate DESC";
+
+                    try (PreparedStatement prs = con2.prepareStatement(reviewSql)) {
+                        prs.setInt(1, Integer.parseInt(id));
+                        try (ResultSet rrs = prs.executeQuery()) {
+
+                            boolean hasReviews = false;
+        %>
+
+        <table class="table-branded">
+            <tr>
+                <th>Rating</th>
+                <th>Reviewer</th>
+                <th>Date</th>
+                <th>Comment</th>
+            </tr>
+
+            <%
+                            while (rrs.next()) {
+                                hasReviews = true;
+            %>
+            <tr>
+                <td><%= rrs.getInt("reviewRating") %> / 5</td>
+                <td><%= rrs.getString("firstName") %> <%= rrs.getString("lastName") %></td>
+                <td><%= rrs.getString("reviewDate") %></td>
+                <td><%= rrs.getString("reviewComment") %></td>
+            </tr>
+            <%
+                            }  
+
+            %>
+        </table>
+
+        <%
+                            if (!hasReviews) {
+        %>
+        <p>No reviews yet. Be the first to review this product.</p>
+        <%
+                            }
+
+                        }
+                    }
+                }
+            } catch (Exception e) {
+        %>
+        <p style="color: var(--princeton);">
+            Error loading reviews: <%= e.getMessage() %>
+        </p>
+        <%
+            }
+        %>
+
+        <hr style="margin: 25px 0;">
+
+        <%
+            if (userName == null) {
+        %>
+            <p>
+                You must <a href="login.jsp">log in</a> to leave a review.
+            </p>
+        <%
+            } else {
+        %>
+            <h3>Leave a Review</h3>
+
+            <form method="post" action="addreview.jsp">
+                <input type="hidden" name="productId" value="<%= id %>">
+
+                <div class="form-group">
+                    <label>Rating (1–5):</label>
+                    <select name="rating">
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Very Good</option>
+                        <option value="3">3 - Good</option>
+                        <option value="2">2 - Fair</option>
+                        <option value="1">1 - Poor</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-top: 10px;">
+                    <label>Comment:</label><br>
+                    <textarea name="comment" rows="4" cols="60"></textarea>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <button type="submit" class="btn-primary">
+                        Submit Review
+                    </button>
+                </div>
+            </form>
+        <%
+            }
+        %>
+
+    </div> 
+
+</div> 
 
 </body>
 </html>
