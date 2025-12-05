@@ -125,10 +125,10 @@
     ResultSet rst2 = pstmt2.executeQuery();
     %>
 
-    <!-- Order TABLE -->
+    <!-- Order TABLE (Branded like top table) -->
+    <p class="summary-heading">Order List</p>
     <div class="scroll-box mt-20">
-        <table class="table table-dark table-hover table-striped">
-            <thead>
+        <table class="table-branded">
             <tr>
                 <th>Order ID</th>
                 <th>Order Date</th>
@@ -138,9 +138,7 @@
                 <th>Country</th>
                 <th>Customer ID</th>
             </tr>
-            </thead>
 
-            <tbody>
             <%
                 while (rst2.next()) {
                     int orderId = rst2.getInt("orderId");
@@ -164,7 +162,7 @@
             </tr>
 
             <% } %>
-            </tbody>
+
         </table>
     </div>
 
