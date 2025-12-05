@@ -15,7 +15,7 @@
 
     <form method="get" action="order.jsp" class="checkout-form">
 
-        <label for="customerId" style="checkout-label">
+        <label for="customerId" class="checkout-label">
             Customer ID
         </label>
 
@@ -23,7 +23,7 @@
                class="checkout-input"
                placeholder="Enter your customer ID" required>
 
-        <div class="button-row" style="margin-top: 25px;">
+        <div class="button-row" style="margin-top: 25px">
             <input type="submit" value="Submit" class="btn-primary">
             <a href="listprod.jsp" class="btn-secondary">Cancel</a>
         </div>

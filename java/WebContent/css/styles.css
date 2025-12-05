@@ -410,3 +410,11 @@ a:hover {
         text-align: center;
     }
 }
+
+.category-select {
+    height: 38px;        /* matches Bootstrap form-control default height */
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    max-width: 220px;    /* smaller, cleaner */
+}
