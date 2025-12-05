@@ -13,9 +13,18 @@
 
 <!-- Deep blue background -->
 <body class="home-body">
+
+<%
+    String userName = (String) session.getAttribute("authenticatedUser");
+
+    // Require admin login
+    if (userName == null) {
+        response.sendRedirect("login.jsp");
+        return;
+    }
+%>
     
 <%@ include file="navbar.jsp" %>
-
 
 <%
 
