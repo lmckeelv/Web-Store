@@ -15,43 +15,14 @@
 <!-- Deep blue background -->
 <body class="home-body">
 
-<%
-    String userName = (String) session.getAttribute("authenticatedUser");
-%>
-
-<!-- ===========================
-     NAVBAR (full theme-aligned)
-     =========================== -->
-<nav class="navbar navbar-inverse navbar-fixed-top navbar-custom">
-    <div class="container">
-
-        <div class="navbar-header">
-            <a class="navbar-brand" href="index.jsp">
-                Nathan &amp; Laura's Grocery
-            </a>
-        </div>
-
-        <div class="navbar-links">
-            <a href="listprod.jsp">Shop</a>
-            <a href="listorder.jsp">Orders</a>
-            <a href="customer.jsp">Customer Info</a>
-            <a href="admin.jsp">Admin</a>
-
-            <% if (userName == null) { %>
-                <a href="login.jsp">Login</a>
-            <% } else { %>
-                <a href="logout.jsp">Logout</a>
-            <% } %>
-        </div>
-
-    </div>
-</nav>
+<%@ include file="navbar.jsp" %>
 
 <%
 String id = request.getParameter("id");
 String productName = "";
 double price = 0.0;
 String imgUrl = "";
+String productDesc = "";
 
 String addCartLink = "";
 String continueLink = "listprod.jsp";
@@ -64,7 +35,7 @@ try {
 
     try (Connection con = DriverManager.getConnection(url, uid, pw)) {
 
-        String sql = "SELECT productName, productPrice, productImageURL FROM product WHERE productId = ?";
+        String sql = "SELECT productName, productPrice, productDesc, productImageURL FROM product WHERE productId = ?";
         PreparedStatement pstmt = con.prepareStatement(sql);
         pstmt.setInt(1, Integer.parseInt(id));
 
@@ -72,6 +43,7 @@ try {
         if (rst.next()) {
             productName = rst.getString("productName");
             price       = rst.getDouble("productPrice");
+            productDesc = rst.getString("productDesc");
             imgUrl      = rst.getString("productImageURL");
         } else {
 %>
@@ -131,6 +103,10 @@ try {
                 <div class="price-tag">
                     <%= NumberFormat.getCurrencyInstance().format(price) %>
                 </div>
+
+                <% if (productDesc != null && !productDesc.trim().equals("")) { %>
+                    <p class="product-desc"><%= productDesc %></p>
+                <% } %>
             </div>
 
             <div class="mt-3">
