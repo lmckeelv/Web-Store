@@ -27,7 +27,6 @@
             rs.close();
             ps.close();
         } catch (SQLException e) {
-            // ignore for now or log if you want
         } finally {
             closeConnection();
         }
