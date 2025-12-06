@@ -3,7 +3,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF8"%>
 <%@ include file="auth.jsp" %>
 <%@ include file="jdbc.jsp" %>
-<%@ include file="adminCheck.jsp" %>
 
 <% String userName = (String) session.getAttribute("authenticatedUser"); %>
 
@@ -35,17 +34,12 @@ NumberFormat currFormat = NumberFormat.getCurrencyInstance();
 try (Connection con = DriverManager.getConnection(url, uid, pw);
      Statement stmt = con.createStatement()) {
         
-    boolean isAdmin = userIsAdmin(userName);
-
     String sql = 
         "SELECT os.orderId, os.orderDate, os.customerId, " +
         "(c.firstName + ' ' + c.lastName) AS customerName, os.totalAmount " +
         "FROM ordersummary os " +
         "JOIN customer c ON os.customerId = c.customerId ";
 
-    if (!isAdmin) {
-        sql += "WHERE c.userid = '" + userName + "' ";
-    }
 
     sql += "ORDER BY os.orderId ASC";
 
