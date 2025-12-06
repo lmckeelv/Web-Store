@@ -140,8 +140,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 <a href="admin.jsp" class="sidebar-link active">Dashboard</a>
                 <a href="adminCustomers.jsp" class="sidebar-link">Customers</a>
-                <a href="AdminSales.jsp" class="sidebar-link">Sales</a>
-                <a href="adminproducts.jsp" class="sidebar-link">Products</a>
+                <a href="adminSales.jsp" class="sidebar-link">Sales</a>
+                <a href="adminProducts.jsp" class="sidebar-link active">Products</a>
             </div>
 
             <!-- MAIN CONTENT -->
