@@ -141,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <a href="admin.jsp" class="sidebar-link active">Dashboard</a>
                 <a href="adminCustomers.jsp" class="sidebar-link">Customers</a>
                 <a href="adminSales.jsp" class="sidebar-link">Sales</a>
-                <a href="adminProducts.jsp" class="sidebar-link active">Products</a>
+                <a href="adminProducts.jsp" class="sidebar-link">Products</a>
             </div>
 
             <!-- MAIN CONTENT -->
