@@ -33,6 +33,13 @@ CREATE TABLE customer (
     PRIMARY KEY (customerId)
 );
 
+CREATE TABLE admin (
+    adminId INT PRIMARY KEY,
+    FOREIGN KEY (adminId) REFERENCES customer(customerId)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
 CREATE TABLE paymentmethod (
     paymentMethodId     INT IDENTITY,
     paymentType         VARCHAR(20),
@@ -142,6 +149,8 @@ CREATE TABLE review (
     FOREIGN KEY (productId) REFERENCES product(productId)
         ON UPDATE CASCADE ON DELETE CASCADE
 );
+
+INSERT INTO admin (adminId) VALUES ('1');
 
 INSERT INTO category(categoryName) VALUES ('New World Terrestrial');
 INSERT INTO category(categoryName) VALUES ('New World Arboreal'); 

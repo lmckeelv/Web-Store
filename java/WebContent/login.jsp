@@ -26,11 +26,11 @@
         <h1>Login</h1>
         <p class="lead">Please enter your username and password.</p>
 
-        <% if (loginMessage != null) { %>
+        <%-- <% if (loginMessage != null) { %>
             <p style="color: var(--princeton); font-weight: bold;">
                 <%= loginMessage %>
             </p>
-        <% } %>
+        <% } %> --%>
 
         <p style="margin-top: 15px;">
         New customer?

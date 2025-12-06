@@ -18,6 +18,8 @@
     String url = "jdbc:sqlserver://cosc304_sqlserver:1433;DatabaseName=orders;TrustServerCertificate=True";
     String uid = "sa";
     String pw  = "304#sa#pw";
+
+    String imgUrl = "";
 %>
 
 <!DOCTYPE html>
@@ -99,7 +101,7 @@
 
             try (Connection con = DriverManager.getConnection(url, uid, pw)) {
 
-                String sql = "SELECT productId, productName, productPrice FROM product WHERE productName LIKE ? ";
+                String sql = "SELECT productId, productName, productPrice, productImageURL FROM product WHERE productName LIKE ? ";
 
                 boolean filterByCategory = selectedCategory != null && !selectedCategory.trim().isEmpty();
 
@@ -150,6 +152,7 @@
                         int id = rst.getInt("productId");
                         String prodName = rst.getString("productName");
                         double price = rst.getDouble("productPrice");
+                        imgUrl = rst.getString("productImageURL");
 
                         String cartLink = "addcart.jsp?id=" + id +
                                           "&name=" + URLEncoder.encode(prodName, "UTF-8") +
@@ -164,35 +167,18 @@
                         <div class="image-panel">
                             <div class="image-row">
 
-                                <% 
-                                    // Try to get URL image if you store it in DB — adjust column name if needed
-                                    String imgUrl = null;
-                                    try {
-                                        // Example query: SELECT imageUrl FROM product WHERE productId = ?
-                                        PreparedStatement imgStmt = con.prepareStatement(
-                                            "SELECT imageUrl FROM product WHERE productId = ?");
-                                        imgStmt.setInt(1, id);
-                                        ResultSet imgRs = imgStmt.executeQuery();
-                                        if (imgRs.next()) {
-                                            imgUrl = imgRs.getString("imageUrl");
-                                        }
-                                        imgRs.close();
-                                        imgStmt.close();
-                                    } catch (Exception e) {
-                                        // ignore errors, fallback will handle it
-                                    }
-                                %>
-
-                                <!-- URL IMAGE (shown if valid) -->
-                                <% if (imgUrl != null && !imgUrl.trim().equals("")) { %>
+                                <%-- URL IMAGE (shown if valid) --%>
+                                <% if (imgUrl != null && !imgUrl.trim().isEmpty()) { %>
                                     <img src="<%= imgUrl %>"
-                                        class="product-img"
+                                        class="product-img-list"
+                                        width="75" height="75"
                                         onerror="this.style.display='none'">
                                 <% } %>
 
-                                <!-- DB IMAGE FALLBACK -->
+                                <%-- DB IMAGE FALLBACK --%>
                                 <img src="displayImage.jsp?id=<%= id %>"
-                                    class="product-img"
+                                    class="product-img-list"
+                                    width="75" height="75"
                                     onerror="this.style.display='none'">
 
                             </div>
