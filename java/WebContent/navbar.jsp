@@ -1,10 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-<%@ include file="adminCheck.jsp" %>
-
 <%
     String currUser = (String) session.getAttribute("authenticatedUser");
-    boolean isAdmin = userIsAdmin(currUser);
 %>
 
 <nav class="navbar navbar-inverse navbar-fixed-top navbar-custom">
@@ -26,9 +23,7 @@
                 <a href="customer.jsp"><%= currUser %>'s Info</a>
             <% } %>
 
-            <% if (isAdmin) { %>
-                <a href="admin.jsp">Admin</a>
-            <% } %>
+            <a href="admin.jsp">Admin</a>
 
             <% if (currUser == null) { %>
                 <a href="login.jsp">Login</a>
