@@ -174,13 +174,6 @@
                                         width="75" height="75"
                                         onerror="this.style.display='none'">
                                 <% } %>
-
-                                <%-- DB IMAGE FALLBACK --%>
-                                <img src="displayImage.jsp?id=<%= id %>"
-                                    class="product-img-list"
-                                    width="75" height="75"
-                                    onerror="this.style.display='none'">
-
                             </div>
                         </div>
                     </td>

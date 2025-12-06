@@ -4,17 +4,18 @@ go
 USE orders;
 go
 
-DROP TABLE review;
-DROP TABLE shipment;
-DROP TABLE productinventory;
-DROP TABLE warehouse;
-DROP TABLE orderproduct;
-DROP TABLE incart;
-DROP TABLE product;
-DROP TABLE category;
-DROP TABLE ordersummary;
-DROP TABLE paymentmethod;
-DROP TABLE customer;
+IF OBJECT_ID('review', 'U') IS NOT NULL DROP TABLE review;
+IF OBJECT_ID('shipment', 'U') IS NOT NULL DROP TABLE shipment;
+IF OBJECT_ID('productinventory', 'U') IS NOT NULL DROP TABLE productinventory;
+IF OBJECT_ID('warehouse', 'U') IS NOT NULL DROP TABLE warehouse;
+IF OBJECT_ID('orderproduct', 'U') IS NOT NULL DROP TABLE orderproduct;
+IF OBJECT_ID('incart', 'U') IS NOT NULL DROP TABLE incart;
+IF OBJECT_ID('product', 'U') IS NOT NULL DROP TABLE product;
+IF OBJECT_ID('category', 'U') IS NOT NULL DROP TABLE category;
+IF OBJECT_ID('ordersummary', 'U') IS NOT NULL DROP TABLE ordersummary;
+IF OBJECT_ID('paymentmethod', 'U') IS NOT NULL DROP TABLE paymentmethod;
+IF OBJECT_ID('customer', 'U') IS NOT NULL DROP TABLE customer;
+
 
 
 CREATE TABLE customer (
