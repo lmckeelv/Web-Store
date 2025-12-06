@@ -33,18 +33,13 @@ NumberFormat currFormat = NumberFormat.getCurrencyInstance();
 
 try (Connection con = DriverManager.getConnection(url, uid, pw);
      Statement stmt = con.createStatement()) {
-
-    boolean isAdmin = "admin".equalsIgnoreCase(userName);
-
+        
     String sql = 
         "SELECT os.orderId, os.orderDate, os.customerId, " +
         "(c.firstName + ' ' + c.lastName) AS customerName, os.totalAmount " +
         "FROM ordersummary os " +
         "JOIN customer c ON os.customerId = c.customerId ";
 
-    if (!isAdmin) {
-        sql += "WHERE c.userid = '" + userName + "' ";
-    }
 
     sql += "ORDER BY os.orderId ASC";
 
