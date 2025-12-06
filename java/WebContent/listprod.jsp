@@ -159,6 +159,47 @@
                 %>
 
                 <tr>
+                    <!-- IMAGE COLUMN -->
+                    <td style="width: 160px;">
+                        <div class="image-panel">
+                            <div class="image-row">
+
+                                <% 
+                                    // Try to get URL image if you store it in DB — adjust column name if needed
+                                    String imgUrl = null;
+                                    try {
+                                        // Example query: SELECT imageUrl FROM product WHERE productId = ?
+                                        PreparedStatement imgStmt = con.prepareStatement(
+                                            "SELECT imageUrl FROM product WHERE productId = ?");
+                                        imgStmt.setInt(1, id);
+                                        ResultSet imgRs = imgStmt.executeQuery();
+                                        if (imgRs.next()) {
+                                            imgUrl = imgRs.getString("imageUrl");
+                                        }
+                                        imgRs.close();
+                                        imgStmt.close();
+                                    } catch (Exception e) {
+                                        // ignore errors, fallback will handle it
+                                    }
+                                %>
+
+                                <!-- URL IMAGE (shown if valid) -->
+                                <% if (imgUrl != null && !imgUrl.trim().equals("")) { %>
+                                    <img src="<%= imgUrl %>"
+                                        class="product-img"
+                                        onerror="this.style.display='none'">
+                                <% } %>
+
+                                <!-- DB IMAGE FALLBACK -->
+                                <img src="displayImage.jsp?id=<%= id %>"
+                                    class="product-img"
+                                    onerror="this.style.display='none'">
+
+                            </div>
+                        </div>
+                    </td>
+
+                    <!-- PRODUCT NAME + ADD TO CART -->
                     <td>
                         <a href="<%= cartLink %>" style="color: var(--amber); font-weight: bold;">
                             Add to Cart
@@ -169,8 +210,10 @@
                         </a>
                     </td>
 
+                    <!-- PRICE -->
                     <td><%= currFormat.format(price) %></td>
                 </tr>
+
 
                 <% } %>
                 </tbody>
