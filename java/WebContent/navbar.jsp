@@ -11,7 +11,7 @@
 
         <div class="navbar-header">
             <a class="navbar-brand" href="index.jsp">
-                Nathan & Laura's Grocery
+                The Web Store
             </a>
         </div>
 

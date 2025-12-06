@@ -7,7 +7,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Nathan & Laura's Grocery</title>
+    <title>The Web Store</title>
 
     <!-- Bootstrap -->
     <link rel="stylesheet" href="bootstrap.min.css">
@@ -21,9 +21,9 @@
 
 <div class="container hero-container">
     <div class="hero-card">
-        <h1>Welcome to Nathan And Laura's Grocery</h1>
+        <h1>Welcome to the Web Store 🕸️</h1>
         <p class="lead">
-            Your online shop for fresh groceries and everyday essentials.
+            Your online shop for tarantulas and everyday spider essentials.
         </p>
 
         <div class="hero-buttons">
@@ -64,12 +64,6 @@
         </div>
 
         <hr>
-
-        <p class="debug-title">Shipment test links (for debugging):</p>
-        <p class="debug-links">
-            <a href="ship.jsp?orderId=1">Test Ship orderId = 1</a><br>
-            <a href="ship.jsp?orderId=3">Test Ship orderId = 3</a>
-        </p>
     </div>
 </div>
 
