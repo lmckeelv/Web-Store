@@ -88,8 +88,8 @@
 
                             String insertSql =
                                 "INSERT INTO customer " +
-                                "(firstName, lastName, email, phonenum, address, city, state, postalCode, country, userid, password) " +
-                                "VALUES (?,?,?,?,?,?,?,?,?,?,?)";
+                                "(firstName, lastName, email, phonenum, address, city, state, postalCode, country, userid, password, isAdmin) " +
+                                "VALUES (?,?,?,?,?,?,?,?,?,?,?,0)";
 
                             try (PreparedStatement ins = con.prepareStatement(insertSql)) {
                                 ins.setString(1,  firstName);

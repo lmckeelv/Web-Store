@@ -54,7 +54,7 @@
 
                 <a href="customer.jsp">Customer Info</a>
 
-                <% if ("admin".equalsIgnoreCase(userName)) { %>
+                <% if (isAdmin != null && isAdmin) { %>
                     <span>&middot;</span>
                     <a href="admin.jsp">Administrators</a>
                 <% } %>

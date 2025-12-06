@@ -1,5 +1,7 @@
 <%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.sql.*" %>
+<%@ page import="java.util.*" %>
+<%@ page import="java.util.stream.Collectors" %>
 <%@ include file="jdbc.jsp" %>
 
 <!DOCTYPE html>
@@ -11,83 +13,143 @@
 
 <!-- Deep blue background -->
 <body class="home-body">
+
+<%
+    String userName = (String) session.getAttribute("authenticatedUser");
+
+    // Require admin login
+    if (userName == null) {
+        response.sendRedirect("login.jsp");
+        return;
+    }
+%>
     
 <%@ include file="navbar.jsp" %>
+
+<%
+
+    List<String> dates = new ArrayList<>();
+    List<Double> totals = new ArrayList<>();
+
+    String url = "jdbc:sqlserver://cosc304_sqlserver:1433;DatabaseName=orders;TrustServerCertificate=True";
+    String uid = "sa";
+    String pw  = "304#sa#pw";
+
+    try {
+        Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
+        Connection con = DriverManager.getConnection(url, uid, pw);
+
+        String sql = "SELECT orderDate, SUM(totalAmount) AS total FROM ordersummary GROUP BY orderDate ORDER BY orderDate";
+        PreparedStatement ps = con.prepareStatement(sql);
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()) {
+            dates.add(rs.getString("orderDate"));
+            totals.add(rs.getDouble("total"));
+            }
+    } catch (Exception ex)  { 
+        out.println("<p>Error: " + ex + "</p>");
+    }
+
+%>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// Convert dates → JS array of strings
+const labels = [
+    <%= dates.stream()
+            .map(d -> "\"" + d + "\"")
+            .collect(Collectors.joining(",")) %>
+];
+
+// Convert totals → JS array of numbers
+const data = [
+    <%= totals.stream()
+              .map(t -> t.toString())
+              .collect(Collectors.joining(",")) %>
+];
+
+document.addEventListener("DOMContentLoaded", () => {
+    const ctx = document.getElementById("salesChart").getContext("2d");
+
+    new Chart(ctx, {
+        type: "line",
+        data: {
+            labels,
+            datasets: [{
+                label: "Total Sales ($)",
+                data,
+                tension: 0.28,             
+                borderWidth: 3,
+                borderColor: "#fa8400",
+                backgroundColor: "#ffb803",    
+                pointRadius: 5,
+                pointBackgroundColor: "#ffb803", 
+                pointHoverRadius: 7,
+                pointHoverBackgroundColor: "#fa8400"
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: "#ffb803",
+                        font: { size: 14 }
+                    }
+                },
+                tooltip: {
+                    backgroundColor: "#023147",
+                    titleColor: "#ffb803",
+                    bodyColor: "#ffffff",
+                    borderColor: "#fa8400",
+                    borderWidth: 1
+                }
+            },
+            scales: {
+                x: {
+                    ticks: { color: "white" },
+                    grid: { color: "rgba(255,255,255,0.1)" }
+                },
+                y: {
+                    ticks: { color: "white" },
+                    grid: { color: "rgba(255,255,255,0.1)" }
+                }
+            }
+        }
+    });
+});
+</script>
+
+
 
 <!-- ===========================
      MAIN PAGE CONTENT
      =========================== -->
-<div class="page-wrap card-blue">
 
-<%
-    // Authentication check
-    if (session.getAttribute("authenticatedUser") == null) {
-        response.sendRedirect("login.jsp");
-        return;
-    }
+<div class="container hero-container">
+    <div class="hero-card" style="max-width: 925px;">
 
-    NumberFormat curr = NumberFormat.getCurrencyInstance();
+        <div class="admin-layout">
+            
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+                <h3 class="sidebar-title">Admin Panel</h3>
 
-    try {
-        Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
-        String url = "jdbc:sqlserver://cosc304_sqlserver:1433;DatabaseName=orders;TrustServerCertificate=True";
-        String uid = "sa";
-        String pw  = "304#sa#pw";
+                <a href="admin.jsp" class="sidebar-link active">Dashboard</a>
+                <a href="adminCustomers.jsp" class="sidebar-link">Customers</a>
+                <a href="AdminSales.jsp" class="sidebar-link">Sales</a>
+                <a href="adminproducts.jsp" class="sidebar-link">Products</a>
+            </div>
 
-        try (Connection con = DriverManager.getConnection(url, uid, pw)) {
-
-            String sql = 
-                "SELECT CAST(orderDate AS DATE) AS orderDate, " +
-                "SUM(totalAmount) AS totalOrderAmount " +
-                "FROM ordersummary " +
-                "GROUP BY CAST(orderDate AS DATE) " +
-                "ORDER BY CAST(orderDate AS DATE) ASC";
-
-            PreparedStatement pstmt = con.prepareStatement(sql);
-            ResultSet rst = pstmt.executeQuery();
-%>
-
-    <h1>Administrator Sales Report</h1>
-    <p class="summary-heading">Total Sales Amount by Day</p>
-
-    <!-- Branded table -->
-    <table class="table-branded">
-        <tr>
-            <th>Date</th>
-            <th>Total Amount</th>
-        </tr>
-
-        <%
-            while (rst.next()) {
-                String date = rst.getString("orderDate");
-                double totalAmt = rst.getDouble("totalOrderAmount");
-        %>
-
-        <tr>
-            <td><%= date %></td>
-            <td><%= curr.format(totalAmt) %></td>
-        </tr>
-
-        <% } %>
-
-    </table>
-
-    <div class="button-row" style="margin-top: 25px;">
-        <a href="index.jsp" class="btn-secondary">Back to Home</a>
+            <!-- MAIN CONTENT -->
+            <div class="main-content">
+                <canvas id="salesChart" width="600" height="300"></canvas>
+            </div>
+        </div>
     </div>
-
-<%
-        }
-    } catch (Exception ex) {
-%>
-
-    <h3 style="color: var(--princeton);">Error: <%= ex.getMessage() %></h3>
-
-<%
-        ex.printStackTrace();
-    }
-%>
-
 </div>
 
 </body>

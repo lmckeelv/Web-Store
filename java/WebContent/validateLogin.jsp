@@ -24,6 +24,8 @@
         String username = request.getParameter("username");
         String password = request.getParameter("password");
         String retStr = null;
+        int isAdmin = 0;
+
 
         if(username == null || password == null)
                 return null;
@@ -54,7 +56,7 @@
 
         try (Connection con = DriverManager.getConnection(url, uid, pw)) {
 
-            String sql = "SELECT userid, password FROM customer WHERE userid = ? AND password = ?";
+            String sql = "SELECT userid, password, isAdmin FROM customer WHERE userid = ? AND password = ?";
             
             PreparedStatement pstmt = con.prepareStatement(sql);
             pstmt.setString(1, username);
@@ -63,7 +65,7 @@
             ResultSet rst = pstmt.executeQuery();
             if (rst.next()) {
                 retStr = rst.getString("userid");
-
+                isAdmin = rst.getInt("isAdmin");
                 int customerId = -1;
 
                 String custSql = "SELECT customerId FROM customer WHERE userid = ?";
@@ -141,6 +143,7 @@
         if(retStr != null)
         {   session.removeAttribute("loginMessage");
             session.setAttribute("authenticatedUser",username);
+            session.setAttribute("isAdmin", isAdmin == 1);
         }
         else
             session.setAttribute("loginMessage","Could not connect to the system using that username/password.");

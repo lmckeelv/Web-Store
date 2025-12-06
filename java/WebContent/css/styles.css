@@ -138,6 +138,60 @@ a:hover {
 }
 
 /* ============================================
+   ADMIN NAVBAR
+   ============================================ */
+
+/* Wrapper splits sidebar + main content */
+.admin-layout {
+    display: flex;
+    gap: 20px;
+}
+
+/* Sidebar styling */
+.sidebar {
+    width: 220px;
+    background: rgba(0,0,0,0.2);
+    padding: 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+}
+
+.sidebar-title {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.sidebar-link:hover {
+    background: rgba(255,255,255,0.2);
+    text-decoration: none;
+}
+
+.sidebar-link.active {
+    background: #ffb803;
+    color: black;
+    font-weight: bold;
+}
+
+/* Main content next to sidebar */
+.main-content {
+    flex: 1;
+}
+
+
+/* ============================================
    HERO CARD (Sheet 1 version — cleaner layout)
    ============================================ */
 
@@ -328,6 +382,15 @@ a:hover {
     max-width: 360px;
     border-radius: 12px;
     margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+.image-row .product-img-list,
+.product-img-list {
+    width: 100%;
+    max-width: 360px;
+    border-radius: 12px;
+    margin-right: 20px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.25);
 }
 
