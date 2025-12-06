@@ -5,6 +5,7 @@
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Map" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF8"%>
+<%@ include file="auth.jsp" %>
 
 <!DOCTYPE html>
 <html>
@@ -19,7 +20,7 @@
 <%@ include file="navbar.jsp" %>
 
 <%
-String custId = request.getParameter("customerId");
+String userName = (String) session.getAttribute("authenticatedUser");
 @SuppressWarnings("unchecked")
 HashMap<String, ArrayList<Object>> productList = 
     (HashMap<String, ArrayList<Object>>) session.getAttribute("productList");
@@ -28,15 +29,6 @@ HashMap<String, ArrayList<Object>> productList =
 <div class="page-wrap card-blue">
 
 <%
-if (custId == null || custId.trim().equals("")) {
-%>
-    <h1 style="color: var(--princeton);">Customer ID Missing</h1>
-    <p>Please go back and enter a valid customer ID.</p>
-    <a href="checkout.jsp" class="btn-secondary">Return to Checkout</a>
-<%
-    return;
-}
-
 if (productList == null || productList.isEmpty()) {
 %>
     <h1 style="color: var(--princeton);">Your Cart Is Empty</h1>
@@ -52,6 +44,8 @@ String custCity = "";
 String custState = "";
 String custPostal = "";
 String custCountry = "";
+int customerId = -1;
+int orderId = -1;
 
 try {
     Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
@@ -61,13 +55,14 @@ try {
 
     try (Connection con = DriverManager.getConnection(url, uid, pw)) {
 
-        /* ===============================
-           FETCH CUSTOMER INFO
-           =============================== */
+        // ===============================
+        // FETCH CUSTOMER INFO BY userid
+        // ===============================
         PreparedStatement custStmt = con.prepareStatement(
-            "SELECT firstName, lastName, address, city, state, postalCode, country FROM customer WHERE customerId=?"
+            "SELECT customerId, firstName, lastName, address, city, state, postalCode, country " +
+            "FROM customer WHERE userid=?"
         );
-        custStmt.setInt(1, Integer.parseInt(custId));
+        custStmt.setString(1, userName);
         ResultSet crs = custStmt.executeQuery();
 
         if (!crs.next()) {
@@ -77,6 +72,7 @@ try {
             return;
         }
 
+        customerId = crs.getInt("customerId");
         customerName = crs.getString("firstName") + " " + crs.getString("lastName");
         custAddress = crs.getString("address");
         custCity    = crs.getString("city");
@@ -87,33 +83,40 @@ try {
         crs.close();
         custStmt.close();
 
-        /* ===============================
-           INSERT ORDER SUMMARY
-           =============================== */
-        String insertOrderSQL =
-            "INSERT INTO ordersummary (customerId, orderDate, totalAmount, shiptoAddress, shiptoCity, shiptoState, shiptoPostalCode, shiptoCountry) " +
-            "VALUES (?, GETDATE(), 0.0, ?, ?, ?, ?, ?)";
+        // ===============================
+        // REUSE EXISTING CART ORDER OR CREATE NEW
+        // ===============================
+        Integer cartOrderId = (Integer) session.getAttribute("cartOrderId");
 
-        PreparedStatement orderStmt = con.prepareStatement(insertOrderSQL, Statement.RETURN_GENERATED_KEYS);
+        if (cartOrderId != null) {
+            orderId = cartOrderId.intValue();
+        } else {
+            String insertOrderSQL =
+                "INSERT INTO ordersummary (customerId, orderDate, totalAmount, " +
+                "shiptoAddress, shiptoCity, shiptoState, shiptoPostalCode, shiptoCountry) " +
+                "VALUES (?, GETDATE(), 0.0, ?, ?, ?, ?, ?)";
 
-        orderStmt.setInt(1, Integer.parseInt(custId));
-        orderStmt.setString(2, custAddress);
-        orderStmt.setString(3, custCity);
-        orderStmt.setString(4, custState);
-        orderStmt.setString(5, custPostal);
-        orderStmt.setString(6, custCountry);
-        orderStmt.executeUpdate();
+            PreparedStatement orderStmt = con.prepareStatement(insertOrderSQL, Statement.RETURN_GENERATED_KEYS);
 
-        ResultSet keys = orderStmt.getGeneratedKeys();
-        keys.next();
-        int orderId = keys.getInt(1);
+            orderStmt.setInt(1, customerId);
+            orderStmt.setString(2, custAddress);
+            orderStmt.setString(3, custCity);
+            orderStmt.setString(4, custState);
+            orderStmt.setString(5, custPostal);
+            orderStmt.setString(6, custCountry);
+            orderStmt.executeUpdate();
 
-        keys.close();
-        orderStmt.close();
+            ResultSet keys = orderStmt.getGeneratedKeys();
+            keys.next();
+            orderId = keys.getInt(1);
 
-        /* ===============================
-           INSERT ORDER PRODUCTS
-           =============================== */
+            keys.close();
+            orderStmt.close();
+        }
+
+        // ===============================
+        // INSERT ORDER PRODUCTS
+        // ===============================
         String insertItemSQL =
             "INSERT INTO orderproduct (orderId, productId, quantity, price) VALUES (?, ?, ?, ?)";
         PreparedStatement itemStmt = con.prepareStatement(insertItemSQL);
@@ -124,24 +127,24 @@ try {
 
             int productId   = Integer.parseInt(product.get(0).toString());
             String name     = product.get(1).toString();
-            double price    = Double.parseDouble(product.get(2).toString());
+            double priceItem    = Double.parseDouble(product.get(2).toString());
             int qty         = Integer.parseInt(product.get(3).toString());
 
-            double itemTotal = price * qty;
+            double itemTotal = priceItem * qty;
             total += itemTotal;
 
             itemStmt.setInt(1, orderId);
             itemStmt.setInt(2, productId);
             itemStmt.setInt(3, qty);
-            itemStmt.setDouble(4, price);
+            itemStmt.setDouble(4, priceItem);
             itemStmt.executeUpdate();
         }
 
         itemStmt.close();
 
-        /* ===============================
-           UPDATE TOTAL
-           =============================== */
+        // ===============================
+        // UPDATE TOTAL
+        // ===============================
         PreparedStatement totalStmt = con.prepareStatement(
             "UPDATE ordersummary SET totalAmount=? WHERE orderId=?"
         );
@@ -182,16 +185,16 @@ try {
 
         int productId   = Integer.parseInt(product.get(0).toString());
         String name     = product.get(1).toString();
-        double price    = Double.parseDouble(product.get(2).toString());
+        double priceItem    = Double.parseDouble(product.get(2).toString());
         int qty         = Integer.parseInt(product.get(3).toString());
-        double itemTotal = qty * price;
+        double itemTotal = qty * priceItem;
 %>
 
     <tr>
         <td><%= productId %></td>
         <td><%= name %></td>
         <td align="center"><%= qty %></td>
-        <td align="right"><%= curr.format(price) %></td>
+        <td align="right"><%= curr.format(priceItem) %></td>
         <td align="right"><%= curr.format(itemTotal) %></td>
     </tr>
 
@@ -214,7 +217,14 @@ try {
 <a href="listprod.jsp" class="btn-secondary">Continue Shopping</a>
 
 <%
+        try (PreparedStatement clearCart = con.prepareStatement(
+                 "DELETE FROM incart WHERE orderId = ?")) {
+            clearCart.setInt(1, orderId);
+            clearCart.executeUpdate();
+        }
+
         session.removeAttribute("productList");
+        session.removeAttribute("cartOrderId");
 
     }
 } catch (Exception ex) {

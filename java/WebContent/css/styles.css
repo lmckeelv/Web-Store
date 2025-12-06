@@ -357,6 +357,7 @@ a:hover {
     margin-bottom: 20px;
     border-radius: 10px;
     line-height: 1.6;
+    color: var(--deep-blue);
 }
 
 /* Order reference badge */

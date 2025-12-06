@@ -20,7 +20,7 @@
             <% if (currUser == null) { %>
                 <a href="customer.jsp">Customer Info</a>
             <% } else { %>
-                <a href="customer.jsp"><%= currUser %></a>
+                <a href="customer.jsp"><%= currUser %>'s Info</a>
             <% } %>
 
             <a href="admin.jsp">Admin</a>
