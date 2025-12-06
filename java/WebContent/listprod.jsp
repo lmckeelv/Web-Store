@@ -18,6 +18,8 @@
     String url = "jdbc:sqlserver://cosc304_sqlserver:1433;DatabaseName=orders;TrustServerCertificate=True";
     String uid = "sa";
     String pw  = "304#sa#pw";
+
+    String imgUrl = "";
 %>
 
 <!DOCTYPE html>
@@ -99,7 +101,7 @@
 
             try (Connection con = DriverManager.getConnection(url, uid, pw)) {
 
-                String sql = "SELECT productId, productName, productPrice FROM product WHERE productName LIKE ? ";
+                String sql = "SELECT productId, productName, productPrice, productImageURL FROM product WHERE productName LIKE ? ";
 
                 boolean filterByCategory = selectedCategory != null && !selectedCategory.trim().isEmpty();
 
@@ -150,6 +152,7 @@
                         int id = rst.getInt("productId");
                         String prodName = rst.getString("productName");
                         double price = rst.getDouble("productPrice");
+                        imgUrl = rst.getString("productImageURL");
 
                         String cartLink = "addcart.jsp?id=" + id +
                                           "&name=" + URLEncoder.encode(prodName, "UTF-8") +
@@ -159,6 +162,30 @@
                 %>
 
                 <tr>
+                    <!-- IMAGE COLUMN -->
+                    <td style="width: 160px;">
+                        <div class="image-panel">
+                            <div class="image-row">
+
+                                <%-- URL IMAGE (shown if valid) --%>
+                                <% if (imgUrl != null && !imgUrl.trim().isEmpty()) { %>
+                                    <img src="<%= imgUrl %>"
+                                        class="product-img-list"
+                                        width="75" height="75"
+                                        onerror="this.style.display='none'">
+                                <% } %>
+
+                                <%-- DB IMAGE FALLBACK --%>
+                                <img src="displayImage.jsp?id=<%= id %>"
+                                    class="product-img-list"
+                                    width="75" height="75"
+                                    onerror="this.style.display='none'">
+
+                            </div>
+                        </div>
+                    </td>
+
+                    <!-- PRODUCT NAME + ADD TO CART -->
                     <td>
                         <a href="<%= cartLink %>" style="color: var(--amber); font-weight: bold;">
                             Add to Cart
@@ -169,8 +196,10 @@
                         </a>
                     </td>
 
+                    <!-- PRICE -->
                     <td><%= currFormat.format(price) %></td>
                 </tr>
+
 
                 <% } %>
                 </tbody>
