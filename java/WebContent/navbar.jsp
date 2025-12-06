@@ -4,9 +4,6 @@
     String currUser = (String) session.getAttribute("authenticatedUser");
 %>
 
-<!-- ===========================
-     NAVBAR (full theme-aligned)
-     =========================== -->
 <nav class="navbar navbar-inverse navbar-fixed-top navbar-custom">
     <div class="container">
 
@@ -19,7 +16,13 @@
         <div class="navbar-links">
             <a href="listprod.jsp">Shop</a>
             <a href="listorder.jsp">Orders</a>
-            <a href="customer.jsp">Customer Info</a>
+
+            <% if (currUser == null) { %>
+                <a href="customer.jsp">Customer Info</a>
+            <% } else { %>
+                <a href="customer.jsp"><%= currUser %></a>
+            <% } %>
+
             <a href="admin.jsp">Admin</a>
 
             <% if (currUser == null) { %>
