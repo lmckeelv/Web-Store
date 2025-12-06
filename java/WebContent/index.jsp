@@ -1,7 +1,9 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.lang.String" %>
+<%@ include file="adminCheck.jsp" %>
 <%
     String userName = (String) session.getAttribute("authenticatedUser");
+    boolean isAdmin = userIsAdmin(currUser);
 %>
 <!DOCTYPE html>
 <html>
@@ -54,7 +56,7 @@
 
                 <a href="customer.jsp">Customer Info</a>
 
-                <% if ("admin".equalsIgnoreCase(userName)) { %>
+                <% if (userIsAdmin(userName)) { %>
                     <span>&middot;</span>
                     <a href="admin.jsp">Administrators</a>
                 <% } %>
